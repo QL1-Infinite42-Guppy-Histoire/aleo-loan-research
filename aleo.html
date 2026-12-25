@@ -547,11 +547,37 @@ footer{font-family:var(--font-body);font-weight:700;border-top:4px dotted var(--
   .stage-grid a,.filters button{transition:none}
 }
 
-/* ---------- bottom bar clearance: fixed buttons never hide the text ---------- */
-html{scroll-padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body{padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-footer{padding-bottom:20px}
-section,details{scroll-margin-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ---------- tightened spacing + exact bottom-bar clearance ----------
+   Bar height: 50px buttons + 6px padding x2 + 3px border x2 = 68px,
+   sitting 10px above the safe area. Clearance = 68 + 10 + 14px gap = 92px,
+   so the last line scrolls fully above the bar with no dead space after it. */
+html{overflow-x:clip;scroll-padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{overflow-x:clip;padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chapter-bar{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px}
+.chapter-bar button{min-height:50px}
+section,details{scroll-margin-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* pull the stacked whitespace back in */
+.hero-inner{padding-top:28px}
+.stats{padding-top:18px}
+.snapshot{padding-top:10px}
+.stage-select{padding:12px 20px 22px}
+.layout{padding:24px 20px 4px}
+section{margin-bottom:36px}
+main section:last-child{margin-bottom:0}
+h2{padding:12px 18px;margin-bottom:16px}
+h3{margin:22px 0 8px}
+.guide-talk{margin-bottom:16px}
+.card{padding:20px}
+.mini{padding:16px}
+.callout{padding:14px 18px;margin:16px 0}
+footer{padding:18px 20px 6px}
+@media(max-width:900px){
+  .hero-inner{padding-top:22px;gap:16px}
+  .layout{padding:18px 16px 2px}
+  section{margin-bottom:30px}
+  .card{padding:17px}
+}
 @media print{body{padding-bottom:0}}
 </style>
 </head>
