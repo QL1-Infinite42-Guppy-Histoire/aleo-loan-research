@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>LOAN超詳細まとめ — LOAN Protocol / Metal X Lending</title>
+<style>
+:root{
+  --bg:#f4f4f8; --panel:#ffffff; --panel2:#eceaf6; --ink:#17142b; --muted:#5d5878;
+  --line:#d9d5ea; --accent:#6d28d9; --accent2:#db2777; --good:#047857; --bad:#b91c1c; --warn:#b45309;
+  --chip:#ede9fe;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0d0b1a;--panel:#17142b;--panel2:#1f1a3a;--ink:#f1efff;--muted:#a7a2c7;--line:#322b57;--accent:#a78bfa;--accent2:#f472b6;--good:#34d399;--bad:#f87171;--warn:#fbbf24;--chip:#2a2350;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+.hero{background:linear-gradient(135deg,#2e1065,#6d28d9 55%,#be185d);color:#fff;border-radius:24px;padding:34px 26px;margin-top:8px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:999px;font-size:.82rem}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.2;margin:.35em 0 .25em}
+.hero p{margin:.4em 0;max-width:46em;color:#ede9fe}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:1.35rem;line-height:1.3}
+.stat span{color:var(--muted);font-size:.85rem}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+nav.toc a{background:var(--chip);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.9rem;min-height:36px;display:inline-flex;align-items:center}
+section{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin:18px 0}
+h2{font-size:1.5rem;line-height:1.35;margin:.1em 0 .6em}
+h3{font-size:1.12rem;margin:1.3em 0 .4em}
+p{margin:.55em 0}
+ul,ol{margin:.4em 0;padding-left:1.4em}
+li{margin:.3em 0}
+.muted{color:var(--muted);font-size:.92rem}
+.callout{background:var(--panel2);border-radius:14px;padding:14px 16px;margin:14px 0}
+.callout.warn{outline:2px solid var(--warn)}
+.callout.bad{outline:2px solid var(--bad)}
+.callout.good{outline:2px solid var(--good)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel2);border-radius:16px;padding:16px}
+.card h3{margin-top:0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:130px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+.bar{height:16px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.flow .step{flex:1 1 150px;background:var(--panel2);border-radius:14px;padding:14px;text-align:center}
+.flow .arrow{align-self:center;font-size:1.3rem;color:var(--accent)}
+label{display:block;font-size:.92rem;color:var(--muted);margin:12px 0 4px}
+input[type=number],input[type=range],select{width:100%;min-height:44px;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:1rem;cursor:pointer}
+@media (prefers-color-scheme: dark){button{color:#17142b;font-weight:700}}
+.result{background:var(--panel2);border-radius:14px;padding:14px 16px;margin-top:14px;font-variant-numeric:tabular-nums}
+.result b{font-size:1.15rem}
+.timeline{border-left:3px solid var(--line);padding-left:18px;margin:12px 0}
+.timeline div{margin:14px 0;position:relative}
+.timeline div::before{content:"";position:absolute;left:-25px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.timeline time{font-weight:700;color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.src{font-size:.88rem}
+.src li{margin:.45em 0;word-break:break-all}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+/* --- 章ページ切り替え＋いつでも開けるメニュー --- */
+.wrap{padding-bottom:110px}
+.page-hidden{display:none!important}
+.chapter-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.chapter-list a{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);min-height:56px}
+.chapter-list a b{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.chapter-list a span{font-weight:600;line-height:1.4}
+.pager{display:flex;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.pager button{flex:1;min-height:56px;font-size:.98rem;line-height:1.35}
+.pager button.ghost{background:var(--panel2);color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+.fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;min-height:60px;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#6d28d9,#be185d);color:#fff;font-weight:700;font-size:1.05rem;box-shadow:0 8px 24px rgba(23,20,43,.35)}
+.fab small{display:block;font-size:.72rem;font-weight:600;opacity:.85;line-height:1.2}
+.drawer-back{position:fixed;inset:0;background:rgba(13,11,26,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-back.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--panel);color:var(--ink);z-index:71;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(13,11,26,.3)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer-head strong{font-size:1.1rem}
+.drawer-head button{background:var(--panel2);color:var(--ink);min-width:48px;min-height:48px;border-radius:50%;font-size:1.1rem;padding:0}
+.drawer nav{overflow-y:auto;padding:10px 12px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer nav a{display:flex;gap:12px;align-items:center;padding:13px 12px;border-radius:12px;text-decoration:none;color:var(--ink);min-height:54px;line-height:1.4}
+.drawer nav a b{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.drawer nav a.current{background:var(--chip);font-weight:700}
+.drawer nav a.current b{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+@media (prefers-reduced-motion: reduce){.drawer,.drawer-back{transition:none}}
+@media(max-width:560px){.bar-row{grid-template-columns:96px 1fr 62px}section{padding:20px 16px}th,td{padding:8px 5px}table{table-layout:fixed}td,th{word-break:break-word}.num{white-space:normal}.pager{flex-direction:column}.pager button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="tag">XPR Network × Metal X Lending</span>
+  <h1>LOAN 超詳細まとめ</h1>
+  <p>LOANは、XPR Network上のレンディング市場「LOAN Protocol（Metal X Lending）」のガバナンス／報酬トークンです。預ける人と借りる人を、銀行なしでスマートコントラクトがつなぐ。その仕組み、供給量、ステーキング、ガバナンス、事故歴、投資として見るべき数字まで、一通り掘り下げます。</p>
+  <p style="font-size:.88rem">数値は2026年12月25日時点のスナップショット。価格・利回りは日々変わります。投資助言ではありません。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>約 $0.00021</b><span>価格（2026-12-25）</span></div>
+  <div class="stat"><b>約 $7.1M</b><span>時価総額（流通分ベース）</span></div>
+  <div class="stat"><b>約 $24〜26M</b><span>発行済み全体の評価額</span></div>
+  <div class="stat"><b>約1,229億</b><span>発行済み供給量（オンチェーン）</span></div>
+  <div class="stat"><b>79.8B（64.9%）</b><span>ステーキング中</span></div>
+  <div class="stat"><b>25,406</b><span>ホルダー数</span></div>
+  <div class="stat"><b>約 $5.5〜7.3万/日</b><span>24時間出来高</span></div>
+  <div class="stat"><b class="neg">ATH比 −92.5%</b><span>最高値 $0.002788（2025-08-09）</span></div>
+</div>
+
+<h2 style="margin-top:22px">章を選んで読む</h2>
+<p class="muted">全13章を1章ずつ表示します。読みたい章を押してください。画面右下の「メニュー」ボタンは、どの章からでもいつでも開けます。</p>
+<nav class="chapter-list" id="chapterList" aria-label="章一覧"></nav>
+
+<section id="what">
+  <h2>1. LOANとは何か — まず全体像</h2>
+  <p>LOAN Protocolは、旧名Proton Lend、現在はMetal X Lendingとも呼ばれる、<strong>過剰担保型の分散型レンディング市場</strong>です。2021年にローンチし、XPR Network（旧Proton）上で動いています。開発の中心は、サンフランシスコの金融テクノロジー企業Metallicusです。</p>
+  <p>やっていることは、CompoundやAaveと同じ「マネーマーケット」です。預けたい人がプールに資産を入れ、借りたい人が担保を置いて借り、借り手の払う金利が預け手に回る。ただしLOAN Protocolには、他のレンディングと違う特徴が三つあります。</p>
+  <div class="grid">
+    <div class="card"><h3>ガス代ゼロ・0.5秒ブロック</h3><p>XPR NetworkはEOSIO系のDPoSチェーンで、利用者のガス代は無料。金利は0.5秒ごとに再計算されます。小さい金額でも手数料で溶けないのが強みです。</p></div>
+    <div class="card"><h3>KYC必須のDeFi</h3><p>借りるには本人確認が必須です。WebAuth Walletの生体認証と、オンチェーンの本人確認レイヤーを組み合わせています。「分散型なのに身元確認」という、規制寄りの設計です。</p></div>
+    <div class="card"><h3>他チェーン資産を担保にできる</h3><p>BTC、ETH、XRP、DOGE、LTC、HBAR、SOL、ADA、XLMなどをラップしたxTokenとして持ち込み、担保や貸出に使えます。特にXRPやHBARを担保にドルを借りられる場所は、他にあまりありません。</p></div>
+  </div>
+  <div class="callout">
+    <strong>大事な区別：</strong>LOANトークンを持つことと、レンディング市場で預けることは別です。LOAN保有そのものは貸出金利を生みません。LOANの役割は、①預け手・借り手への報酬、②ガバナンス投票、③ステーキング報酬と手数料割引、の三つです。
+  </div>
+</section>
+
+<section id="mech">
+  <h2>2. レンディングの仕組み</h2>
+  <div class="flow">
+    <div class="step"><strong>預ける</strong><br>資産をプールへ<br>Lトークン（LBTC等）を受け取る</div>
+    <div class="arrow">→</div>
+    <div class="step"><strong>借りる</strong><br>担保の範囲内で借入<br>期限なし・変動金利</div>
+    <div class="arrow">→</div>
+    <div class="step"><strong>金利が回る</strong><br>借り手の金利が<br>預け手＋LOAN報酬へ</div>
+    <div class="arrow">→</div>
+    <div class="step"><strong>清算</strong><br>担保割れで清算人が<br>返済し担保を割引取得</div>
+  </div>
+  <h3>金利は利用率で決まる</h3>
+  <p>各市場には「最適利用率」（目安80%前後）があり、プールのうち借りられている割合が上がるほど借入金利が急に上がり、預金金利も上がって預け手を呼び込みます。逆に借り手が少ない市場では金利はほぼゼロに近づきます。たとえばXRP市場は預金が全体の約3分の1を占める最大市場なのに、利用率は5%未満で、預金利回りは0.25%程度しかありません。逆にドル系（USDC、Metal Dollar、USDT）は利用率80%台で、実際に需要があるのはドルです。</p>
+  <h3>規模感</h3>
+  <p>2026年8月時点の集計では、預け入れ総額は約4,910万ドル、借入は約1,260万ドル。XPR Network全体のTVL約5,200万ドルの大半をLOAN Protocolが占めています。ただし預金の約7割は借りられずに眠っている計算で、「預金は多いが、借入需要はドルに集中」というのが実態です。</p>
+  <h3>清算のルール</h3>
+  <ul>
+    <li>ローンに期限はありません。担保が足りている限り、ずっと借り続けられます。</li>
+    <li>「ローン健全度」が0%を割ると清算対象。10%以上を保つことが推奨されています。</li>
+    <li>清算人は借り手の代わりに返済し、担保を<strong>10%のボーナス付き</strong>で受け取ります。</li>
+    <li>2026年12月11日から、清算人になるにはLOANのロックが条件になったと報じられています（1,000万LOANを6か月、または500万LOANを1年）。清算にもLOAN保有が要る設計に寄ってきています。</li>
+  </ul>
+</section>
+
+<section id="markets">
+  <h2>3. 対応市場と担保率（LTV）</h2>
+  <p>現在14市場が稼働しています。担保率は「担保100ドルでいくらまで借りられるか」です。安定した資産ほど高く、値動きの激しい資産ほど低く設定されています。自チェーンのXPRが40%と最も低く評価されているのは、身内に甘くない設計として評価できる点です。</p>
+  <div class="bar-row"><span>XMD（Metal Dollar）</span><div class="bar"><i style="width:90%"></i></div><span class="num">90%</span></div>
+  <div class="bar-row"><span>XUSDC / XUSDT</span><div class="bar"><i style="width:80%"></i></div><span class="num">80%</span></div>
+  <div class="bar-row"><span>XBTC / XETH</span><div class="bar"><i style="width:70%"></i></div><span class="num">70%</span></div>
+  <div class="bar-row"><span>XXRP・XSOL・XDOGE等</span><div class="bar"><i style="width:60%"></i></div><span class="num">60%</span></div>
+  <div class="bar-row"><span>XPR</span><div class="bar"><i style="width:40%"></i></div><span class="num">40%</span></div>
+  <p class="muted">市場一覧：XUSDC、XBTC、XETH、XPR、XMT、XDOGE、XLTC、XXRP、XSOL、XXLM、XADA、XHBAR、XUSDT、XMD。LTVはガバナンスや運用で変わり得ます。</p>
+  <div class="callout warn"><strong>借りる側の注意：</strong>LTV上限近くまで借りると、少しの価格下落で即清算です。実務上は上限の50〜60%程度までに抑えるのが安全圏とされています。高利用率の市場では、預け手が引き出したいときに流動性が足りず、すぐには引き出せないこともあります。</div>
+</section>
+
+<section id="tokenomics">
+  <h2>4. トークノミクス — 供給量の数字が食い違う理由</h2>
+  <p>LOANの供給量は、見るサイトによって数字が大きく違います。これは詐欺ではなく「数え方」の違いですが、投資判断ではここを理解していないと時価総額を読み違えます。</p>
+  <table>
+    <tr><th>指標</th><th class="num">数量</th><th>意味</th></tr>
+    <tr><td>初期配布（2021年）</td><td class="num">約726.5億</td><td>XMT保有者に1 XMTあたり333 LOAN、未ステークXPRに1対1、短期ステークXPRに1対2、LP提供者に優遇配布、というエアドロップ型の配り方でした</td></tr>
+    <tr><td>初期インフレ</td><td class="num">年約20億</td><td>ローンチ時は各プール年2億＋LOAN/XPRプール年10億。報酬として新規発行されます</td></tr>
+    <tr><td>発行済み（オンチェーン）</td><td class="num">約1,229億</td><td>実際に発行されている総量。最大供給量の上限（キャップ）はありません</td></tr>
+    <tr><td>ステーキング中</td><td class="num">約798億（64.9%）</td><td>lock.tokenコントラクト内。うち約216億はロック期間満了済みで、いつでも引き出せる状態</td></tr>
+    <tr><td>流通量（集計サイト）</td><td class="num">約336億</td><td>CoinGecko等の定義。ステーキング分を除くため、時価総額は約710万ドルと小さく出ます</td></tr>
+    <tr><td>発行済み全体の評価</td><td class="num">約2,400〜2,600万ドル</td><td>希薄化後時価総額（FDV）に相当。こちらが実態に近い「全体の値段」です</td></tr>
+  </table>
+  <p>つまりLOANは、<strong>発行済みの約3分の2がステーキングで固定され、市場で実際に売買できる量は全体の3割弱</strong>という構造です。価格が動きやすい一方、ロック満了分（約216億、全体の17.5%）が売りに出れば下押し圧力になります。今後90日以内に満了する分だけでも約89億あります。</p>
+  <h3>手数料モデルが始まった</h3>
+  <p>長らくLOAN Protocolは手数料ゼロで、報酬は新規発行（インフレ）で賄われてきました。2026年6月のガバナンス（LOAN-001）で初めてプロトコル手数料が有効化され、Metallicusの四半期報告でも「LOAN Protocol初の直接手数料モデルが稼働し、新しい収益源になった」と明記されています。背景には、信用組合など機関の取引相手が「手数料で回る事業モデル」を求めたことがあると報じられています。インフレ報酬だけのトークンから、実収益のあるプロトコルへ移れるかどうかが、今後の分かれ目です。</p>
+</section>
+
+<section id="staking">
+  <h2>5. ステーキング（sLOAN）と手数料割引</h2>
+  <p>LOANをステーキングするとsLOANにラップされ、ロック期間は<strong>7日から4年</strong>まで選べます。長く預けるほど報酬倍率が上がり、最大4倍。期間は途中で変更できず、満了まで引き出せません。sLOANは他人に譲渡できません。</p>
+  <ul>
+    <li>表示APRは変動制。2026年12月下旬の表示は約2.86%、直近平均約3.63%でした。倍率や参加量で実効利回りは変わります。</li>
+    <li>ステーキング中もガバナンス投票ができます。投票力はLOAN＋sLOAN残高で計算されます。</li>
+    <li>ステーカーの約76%（約608億）が4倍＝4年ロックを選んでいます。平均倍率は約3.49倍、加重平均の残りロック期間は約21.5か月。</li>
+  </ul>
+  <h3>出金手数料の割引ティア</h3>
+  <table>
+    <tr><th>ステーキングウェイト（預けた量×倍率）</th><th class="num">手数料割引</th></tr>
+    <tr><td>100万</td><td class="num">25%</td></tr>
+    <tr><td>250万</td><td class="num">50%</td></tr>
+    <tr><td>500万</td><td class="num">75%</td></tr>
+    <tr><td>1,000万</td><td class="num">100%（無料）</td></tr>
+  </table>
+  <p>たとえば250万LOANを4年ロック（4倍）すれば、ウェイトは1,000万で手数料無料になります。500万LOAN保有なら、2年ロック前後（約2.5倍）でも無料圏に入ります。</p>
+
+  <h3>計算機：自分の分量だとどれくらいか</h3>
+  <label for="amt">保有量（LOAN）</label>
+  <input type="number" id="amt" value="5000000" min="0">
+  <label for="years">ロック期間（年）：<span id="yearsLabel">4</span>年</label>
+  <input type="range" id="years" min="0.02" max="4" step="0.02" value="4">
+  <label for="apr">想定する実効APR（%）</label>
+  <input type="number" id="apr" value="3.63" min="0" step="0.1">
+  <label for="price">想定価格（ドル）</label>
+  <input type="number" id="price" value="0.00021" min="0" step="0.00001">
+  <div class="result" id="calcOut"></div>
+  <p class="muted">倍率は7日＝1倍、4年＝4倍として直線補間した近似です。実際の倍率・APRはMetal Xの表示を確認してください。</p>
+</section>
+
+<section id="gov">
+  <h2>6. ガバナンス — 今まさに動いている提案</h2>
+  <p>LOAN Protocolのガバナンスはgov.xprnetwork.orgで行われ、投票力はLOAN＋sLOAN残高、提案には50,000 LOANの手数料、成立には<strong>25%のクオラム</strong>（参加率）が必要です。これはかなり高いハードルで、クオラムを20%に下げる提案も出ています。</p>
+  <div class="callout good">
+    <strong>注目提案：ステーキング中のLOANを担保にできるようにする</strong><br>
+    提案者cirwin111、投票期間は2026年12月4日〜2027年2月4日。初期LTVは35%、報酬はなし。賛成票の上位は40億LOAN級の保有者が並び、現時点では賛成が圧倒的です。
+  </div>
+  <p>これが通ると何が変わるか。LOANを売らずに、ステーキング報酬を受け取りながら、そのLOANを担保にドルやBTCを借りられるようになります。保有者にとっては資本効率が上がり、「LOANを持つ理由」が一つ増えます。ただし裏側もあります。LOAN価格が下がると清算でLOANが市場に放出され、下げが下げを呼ぶ連鎖（いわゆる死のスパイラル）の入口にもなります。LTV35%という低めの設定は、その警戒の表れです。なお、この提案が通っても「LOANが買われる」とは限りません。担保化は保有の理由にはなりますが、新規の買い需要そのものではないからです。</p>
+  <p>他にも、Telcoin（TEL）の上場提案や、XXRP・XLTC市場へのLOAN報酬拡大提案など、市場の追加と報酬配分がガバナンスの主な議題です。</p>
+</section>
+
+<section id="dist">
+  <h2>7. 保有分布 — 集中度は高い</h2>
+  <div class="bar-row"><span>ステーキング中</span><div class="bar"><i style="width:64.9%"></i></div><span class="num">64.9%</span></div>
+  <div class="bar-row"><span>個人ウォレット上位500</span><div class="bar"><i style="width:13.3%"></i></div><span class="num">13.3%</span></div>
+  <div class="bar-row"><span>プロトコル関連</span><div class="bar"><i style="width:12.1%"></i></div><span class="num">12.1%</span></div>
+  <div class="bar-row"><span>DEX流動性</span><div class="bar"><i style="width:5.4%"></i></div><span class="num">5.4%</span></div>
+  <div class="bar-row"><span>その他</span><div class="bar"><i style="width:4.3%"></i></div><span class="num">4.3%</span></div>
+  <p>ガバナンス投票を見ると、上位の投票者は1人で40億LOAN超（発行済みの約3.5%）を投じています。500万LOANは発行済みの約0.004%、1,000万でも約0.008%です。投票では大口に到底及びませんが、手数料無料ティアや清算人条件といった「実務上の特典」は500万〜1,000万の水準で届く設計になっています。ここがLOANの面白いところで、<strong>支配力は大口、実用特典は中口</strong>という二層構造です。</p>
+  <p>大口の利回り売却は常にある圧力です。ステーキング報酬はLOANで払われ、受け取った側が売れば価格を押します。出来高が1日5〜7万ドルしかない市場では、数千ドルの売りでも価格が動きます。</p>
+</section>
+
+<section id="price">
+  <h2>8. 価格の歴史 — 一度ほぼゼロになり、戻って、また落ちた</h2>
+  <table>
+    <tr><th>年</th><th class="num">年末価格</th><th class="num">年間騰落</th><th>出来事</th></tr>
+    <tr><td>2022</td><td class="num">$0.0000178</td><td class="num neg">−97.6%</td><td>暗号資産全体の暴落。3月の高値から99%下落が始まる</td></tr>
+    <tr><td>2023</td><td class="num">$0.0000647</td><td class="num pos">+200.7%</td><td>9月に史上最安値 $0.00000411。その後反発</td></tr>
+    <tr><td>2024</td><td class="num">$0.0000759</td><td class="num pos">+14.8%</td><td>9月にレンディング契約のエクスプロイト、段階的再開</td></tr>
+    <tr><td>2025</td><td class="num">$0.000406</td><td class="num pos">+432%</td><td>8月9日に史上最高値 $0.002788。年末までに大きく反落</td></tr>
+    <tr><td>2026</td><td class="num">約 $0.00021</td><td class="num neg">年初来 約−48%</td><td>手数料モデル開始、担保化提案、XPR全体の事故も発生</td></tr>
+  </table>
+  <p>2025年の急騰は、価格が数週間で10倍以上になる一方、供給量の定義が曖昧なまま時価総額だけが先行した面があります。最高値から92.5%下がった現在は、「実需と手数料で支えられるか」を試される局面です。史上最安値からはまだ約50倍の水準にあります。</p>
+  <h3>シナリオ計算：時価総額から逆算する</h3>
+  <label for="fdv">想定する発行済み全体の評価額（ドル）</label>
+  <select id="fdv">
+    <option value="25000000">約2,500万ドル（現在水準）</option>
+    <option value="50000000">5,000万ドル（約2倍）</option>
+    <option value="100000000">1億ドル（約4倍）</option>
+    <option value="250000000">2.5億ドル（約10倍）</option>
+    <option value="1000000000">10億ドル（約40倍）</option>
+  </select>
+  <div class="result" id="scenOut"></div>
+  <p class="muted">発行済み約1,229億LOANで割った単純計算です。保有量は上の計算機の入力値を使います。</p>
+</section>
+
+<section id="eco">
+  <h2>9. 運営MetallicusとXPR Networkの実像</h2>
+  <p>LOANを理解するには、親であるMetallicusを見る必要があります。2016年設立、サンフランシスコ拠点。XPR Network、Metal Blockchain、Metal L2、WebAuth Wallet、Metal Pay、Metal X、Metal Dollar（XMD）を束ねる「デジタルバンキング基盤」の会社です。</p>
+  <ul>
+    <li><strong>信用組合路線：</strong>2024年末に信用組合向け組織Bonifii（旧CULedger）を買収し、70以上の信用組合が傘下に。ネットワーク全体では750以上の金融機関にアクセスがあると公表しています。CrossStateとの連携では50の信用組合が参加するプログラムも始まっています。</li>
+    <li><strong>FedNow認証：</strong>米連邦準備制度の即時決済FedNowに接続認証を持つ、数少ないブロックチェーン企業の一つです。</li>
+    <li><strong>Metal Dollar（XMD）：</strong>USDC、USDT、PYUSD等のバスケットで裏付けられたステーブルコイン。2026年9月にはEthereumにも展開しました。LOAN市場で最も高いLTV90%が付くのはこのXMDです。</li>
+    <li><strong>信用組合発行ステーブルコイン：</strong>ミネソタ州のSt. Cloud Financial Credit Unionが「Cloud Dollar」を発行するなど、実金融側の実験が進んでいます。</li>
+  </ul>
+  <p>つまりLOAN Protocolは、単独のDeFiプロジェクトではなく、「信用組合に暗号資産サービスを売る会社」の商品棚の一つです。強みは実金融への販路と規制対応。弱みは、LOANトークン自体がその事業収益にどう結び付くかが、まだ手数料モデルの始まったばかりで不透明なことです。提携先が多いことと、トークンが上がることは別、という原則はここでも当てはまります。</p>
+  <div class="callout warn"><strong>経営面の影：</strong>2025年には、解雇された元幹部が「顧客資金を給与に使った」と訴える訴訟が地元紙で報じられています。主張の真偽は裁判の結果を待つ必要がありますが、運営会社リスクとして知っておくべき材料です。</div>
+</section>
+
+<section id="security">
+  <h2>10. セキュリティ事故歴 — ここは正直に</h2>
+  <div class="timeline">
+    <div><time>2024年9月8日</time> — レンディング契約（lending.loan）にリエントランシー攻撃。攻撃者は3日前にKYCを通過したアカウントでした。DOGE約287万枚、XRP約19万枚などがアンラップされましたが、Metallicusが検知して凍結し、影響分は補償、10月17日から段階的に再開しました。</div>
+    <div><time>2026年9月12日</time> — スワップ契約（proton.swaps）が「マイナスの出金額」を受け付ける欠陥を突かれ、約15.6億XPR（約400万ドル）を含む約900万ドル相当が流出。盗まれたステーブルコインをLOAN Protocolに担保として入れ、さらに約5.6億XPRを借り出す手口も使われました。ブロックプロデューサーが契約を修正し、攻撃者アカウントの鍵を差し替えて約18億XPRを押収。ただし取引所に渡った約2.75億XPR分は回収途上と報じられています。</div>
+    <div><time>2026年10月17日</time> — WebAuthnのシステム契約の欠陥を使い、67アカウントにLOAN Protocolで約114万USDCを借りさせる攻撃。USDC自体はブリッジ外に出ず返却され、プロデューサーのマルチシグで攻撃者アカウントは凍結されましたが、利用者の清算損失は未公表と報じられています。</div>
+  </div>
+  <p>読み取り方は二つあります。一つは「事故が多いチェーン」という評価。もう一つは「DPoSのブロックプロデューサーが数時間で鍵を差し替えて資金を取り戻せる」という評価です。後者は実際に機能しましたが、それは同時に「少数のプロデューサーが任意のアカウントを凍結できる」という中央集権性と表裏一体です。KYC必須＋凍結可能という設計は、規制対応としては一貫していますが、「分散型」という言葉の意味はEthereum系DeFiとはかなり違います。</p>
+</section>
+
+<section id="view">
+  <h2>11. 投資として見る — 強気材料と弱気材料</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>強気材料</h3>
+      <ul>
+        <li>預金約4,900万ドル規模の実需あるレンディング市場が既に動いている</li>
+        <li>発行済みの65%がステーキング固定。売り圧の出る量が限られる</li>
+        <li>2026年に手数料モデル開始。インフレ依存から実収益へ移行中</li>
+        <li>ステーキングLOANの担保化が通れば、保有理由が増える</li>
+        <li>信用組合・FedNowなど、実金融への販路を持つ運営</li>
+        <li>XRP・HBAR等、他所で担保にしにくい資産の受け皿</li>
+        <li>時価総額が小さく、資金流入時の倍率は大きい</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>弱気材料</h3>
+      <ul>
+        <li>出来高1日5〜7万ドル。出口が細く、大口の利回り売却で崩れる</li>
+        <li>最大供給量に上限なし。報酬インフレが続く限り希薄化する</li>
+        <li>ロック満了済み約216億がいつでも売りに出せる</li>
+        <li>借入需要はドルに集中し、預金の7割が眠っている</li>
+        <li>2024〜2026年に重大事故が複数。凍結可能な中央集権性</li>
+        <li>ガバナンスは大口支配。25%クオラムも重い</li>
+        <li>運営会社の訴訟など、企業リスクがトークンに直結する</li>
+        <li>ATHから−92.5%。2025年の急騰の反動が続いている</li>
+      </ul>
+    </div>
+  </div>
+  <h3>見るべき指標チェックリスト</h3>
+  <ul>
+    <li>借入総額とドル市場の利用率が伸びているか（預金だけ増えても意味が薄い）</li>
+    <li>手数料収入の実額と、それがLOAN保有者にどう還元されるか</li>
+    <li>ステーキング率と、ロック満了分の売却動向</li>
+    <li>担保化提案（2027年2月4日締切）の結果と、実装後の清算事例</li>
+    <li>信用組合経由の実利用（Cloud Dollar等）がLOAN市場に接続するか</li>
+    <li>出来高とDEX流動性の厚み。売りたいときに売れるか</li>
+  </ul>
+  <div class="callout">
+    <strong>まとめると：</strong>LOANは「名前だけのレンディングトークン」ではなく、実際に金が預けられ借りられている市場のトークンです。その一方で、価格を支えるのは今のところ希少性と期待が中心で、手数料収益の裏付けは始まったばかり。倍率の夢と出口の細さはセットで考える必要があります。500万〜1,000万LOANという水準は、支配力はないが手数料無料や清算人条件といった実務特典に届く、設計上いちばん「使える」帯域です。
+  </div>
+</section>
+
+<section id="faq">
+  <h2>12. よくある疑問</h2>
+  <details><summary>LOANはどこで買える？</summary><p>中心はMetal X（LOAN/XMDペア）。他にBitget、BitMart等の取引所にも上場しています。XPR Network上のトークンなので、送金先ネットワークの確認が必須です。WebAuth Walletが公式の受け皿です。</p></details>
+  <details><summary>ステーキングとレンディング預金はどう違う？</summary><p>ステーキングはLOAN自体を預けてsLOAN化し、LOAN報酬と投票力、手数料割引を得るもの。レンディング預金はBTCやUSDC等を市場に預けて金利とLOAN報酬を得るものです。別々の仕組みです。</p></details>
+  <details><summary>なぜ時価総額がサイトで違う？</summary><p>ステーキング分を流通量に入れるかどうかで、約710万ドル（流通336億ベース）から約2,500万ドル（発行済み1,229億ベース）まで変わります。全体の値段を見るなら後者、市場で動く量を見るなら前者が参考になります。</p></details>
+  <details><summary>KYCなしで使える？</summary><p>Metal X Lendingの利用には本人確認が必要です。トークンの売買だけなら取引所経由の方法もありますが、ステーキングや借入はWebAuthと本人確認が前提です。</p></details>
+  <details><summary>LOANを担保に借りられるようになる？</summary><p>2026年12月時点でガバナンス投票中です（2027年2月4日締切、初期LTV35%案）。可決しても実装時期と最終パラメータは別途確認が必要です。</p></details>
+</section>
+
+<section id="sources">
+  <h2>出典</h2>
+  <ul class="src">
+    <li>LOANトークノミクス（公式ヘルプ）：<a href="https://help.xprnetwork.org/hc/en-us/articles/4418864148119-LOAN-Tokenomics-Governance">help.xprnetwork.org</a></li>
+    <li>ステーキングと手数料割引（公式ヘルプ）：<a href="https://help.xprnetwork.org/hc/en-us/articles/41511069538839-How-Do-I-Reduce-Fees-by-Staking-LOAN">help.xprnetwork.org</a></li>
+    <li>Metal Xステーキング画面：<a href="https://app.metalx.com/staking/LOAN">app.metalx.com/staking/LOAN</a></li>
+    <li>オンチェーン分布・ステーキング統計：<a href="https://www.metalytiks.com/loanstats">metalytiks.com/loanstats</a>／<a href="https://www.metalytiks.com/stakedloan">metalytiks.com/stakedloan</a></li>
+    <li>担保化ガバナンス提案：<a href="https://gov.xprnetwork.org/communities/5/proposals/6b1389d02bcf9b252f021537">gov.xprnetwork.org</a></li>
+    <li>2024年エクスプロイト公式報告：<a href="https://metalx.com/news/loan-protocol-update">metalx.com</a>／再開告知：<a href="https://metalx.com/news/loan-phased-reopening-announcement">metalx.com</a></li>
+    <li>2026年スワップ事故の検証：<a href="https://nexusmutual.io/blog/onchain-security-roundup-sep-7-14">nexusmutual.io</a>／<a href="https://yellow.com/news/xpr-network-bled-9m-minus-signs">yellow.com</a></li>
+    <li>Metallicus四半期報告2026 Q3：<a href="https://cdn.metallicus.com/metallicus_q3_2026.pdf">cdn.metallicus.com</a></li>
+    <li>XPRチェーン全体の状態：<a href="https://degenhoopers.com/papers/state-of-the-chain/">degenhoopers.com</a></li>
+    <li>価格・時価総額：<a href="https://www.coingecko.com/en/coins/loan-protocol">coingecko.com</a>／<a href="https://coinmarketcap.com/currencies/loan-protocol/">coinmarketcap.com</a></li>
+  </ul>
+  <p class="muted">本ページは2026年12月25日時点の公開情報をまとめたものです。数値には取得時点の差や定義差が含まれます。最終判断の前に、Metal Xとガバナンスサイトの最新表示を確認してください。</p>
+</section>
+
+</div>
+
+<button class="fab" id="menuFab" aria-haspopup="true" aria-expanded="false"><small id="fabPos">表紙</small>☰ メニュー</button>
+<div class="drawer-back" id="drawerBack"></div>
+<aside class="drawer" id="drawer" aria-label="章メニュー" aria-hidden="true">
+  <div class="drawer-head"><strong>章メニュー</strong><button id="drawerClose" aria-label="メニューを閉じる">✕</button></div>
+  <nav id="drawerNav"></nav>
+</aside>
+
+<script>
+function fmt(n,d){return n.toLocaleString('ja-JP',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d==null?0:d});}
+function calc(){
+  var amt=parseFloat(document.getElementById('amt').value)||0;
+  var years=parseFloat(document.getElementById('years').value)||0;
+  var apr=parseFloat(document.getElementById('apr').value)||0;
+  var price=parseFloat(document.getElementById('price').value)||0;
+  document.getElementById('yearsLabel').textContent=years.toFixed(2).replace(/\.?0+$/,'');
+  var mult=Math.min(4,1+3*(years/4));
+  var weight=amt*mult;
+  var tier=weight>=10000000?'100%（無料）':weight>=5000000?'75%':weight>=2500000?'50%':weight>=1000000?'25%':'割引なし';
+  var yearly=amt*apr/100;
+  var share=amt/122950000000*100;
+  document.getElementById('calcOut').innerHTML=
+    '倍率（近似）：<b>'+mult.toFixed(2)+'倍</b>　ステーキングウェイト：<b>'+fmt(weight)+'</b><br>'+
+    '出金手数料割引：<b>'+tier+'</b><br>'+
+    '評価額：<b>$'+fmt(amt*price,2)+'</b>　発行済みに占める割合：<b>'+share.toFixed(4)+'%</b><br>'+
+    '年間報酬の目安：<b>'+fmt(yearly)+' LOAN</b>（約 $'+fmt(yearly*price,2)+'）／ '+fmt(years,2)+'年で約 <b>'+fmt(yearly*years)+' LOAN</b>';
+  scen();
+}
+function scen(){
+  var amt=parseFloat(document.getElementById('amt').value)||0;
+  var fdv=parseFloat(document.getElementById('fdv').value)||0;
+  var p=fdv/122950000000;
+  var mult=p/0.00021;
+  document.getElementById('scenOut').innerHTML=
+    'その評価額での価格：<b>$'+p.toFixed(6)+'</b>（現在比 約'+mult.toFixed(1)+'倍）<br>'+
+    '保有分（'+fmt(amt)+' LOAN）の評価額：<b>$'+fmt(amt*p,2)+'</b>';
+}
+['amt','years','apr','price','fdv'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',calc);
+  document.getElementById(id).addEventListener('change',calc);
+});
+calc();
+
+/* --- 章ページ切り替え --- */
+(function(){
+  var sections=[].slice.call(document.querySelectorAll('section[id]'));
+  var coverEls=[document.querySelector('.hero'),document.querySelector('.stats'),
+    document.querySelector('.wrap > h2'),document.querySelector('.wrap > p.muted'),
+    document.getElementById('chapterList')];
+  var pages=[{id:'top',title:'表紙・章一覧'}].concat(sections.map(function(s){
+    var h=s.querySelector('h2');
+    return {id:s.id,title:h?h.textContent.replace(/^\s*\d+\.\s*/,''):s.id,el:s};
+  }));
+  var current=0;
+
+  /* 表紙の章一覧 */
+  var list=document.getElementById('chapterList');
+  pages.slice(1).forEach(function(p,i){
+    var a=document.createElement('a');a.href='#'+p.id;
+    a.innerHTML='<b>'+(i+1)+'</b><span></span>';
+    a.querySelector('span').textContent=p.title;
+    list.appendChild(a);
+  });
+
+  /* ドロワーメニュー */
+  var nav=document.getElementById('drawerNav');
+  pages.forEach(function(p,i){
+    var a=document.createElement('a');a.href='#'+p.id;a.dataset.idx=i;
+    a.innerHTML='<b>'+(i===0?'⌂':i)+'</b><span></span>';
+    a.querySelector('span').textContent=p.title;
+    nav.appendChild(a);
+  });
+
+  /* 各章の末尾に前へ／次へ */
+  sections.forEach(function(s,i){
+    var idx=i+1, pager=document.createElement('div');pager.className='pager';
+    var prev=pages[idx-1], next=pages[idx+1];
+    var b1=document.createElement('button');b1.className='ghost';
+    b1.textContent='← '+(idx-1===0?'表紙へ戻る':'前の章：'+prev.title);
+    b1.onclick=function(){go(idx-1);};
+    pager.appendChild(b1);
+    var b2=document.createElement('button');
+    if(next){b2.textContent='次の章：'+next.title+' →';b2.onclick=function(){go(idx+1);};}
+    else{b2.textContent='表紙・章一覧へ戻る ⌂';b2.onclick=function(){go(0);};}
+    pager.appendChild(b2);
+    s.appendChild(pager);
+  });
+
+  function show(idx){
+    current=Math.max(0,Math.min(pages.length-1,idx));
+    coverEls.forEach(function(el){if(el)el.classList.toggle('page-hidden',current!==0);});
+    sections.forEach(function(s,i){s.classList.toggle('page-hidden',current!==i+1);});
+    [].forEach.call(nav.children,function(a,i){a.classList.toggle('current',i===current);});
+    document.getElementById('fabPos').textContent=
+      current===0?'表紙':current+' / '+(pages.length-1)+'章';
+    window.scrollTo(0,0);
+  }
+  function go(idx){
+    var id=pages[idx].id;
+    if(location.hash==='#'+id){show(idx);}else{location.hash=id;}
+    closeDrawer();
+  }
+  function fromHash(){
+    var id=(location.hash||'#top').slice(1);
+    var idx=pages.findIndex(function(p){return p.id===id;});
+    show(idx<0?0:idx);
+  }
+  window.addEventListener('hashchange',fromHash);
+
+  /* ドロワー開閉 */
+  var drawer=document.getElementById('drawer'),back=document.getElementById('drawerBack'),
+      fab=document.getElementById('menuFab');
+  function openDrawer(){
+    drawer.classList.add('open');back.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+    var cur=nav.querySelector('a.current');if(cur)cur.scrollIntoView({block:'center'});
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');back.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  fab.onclick=openDrawer;
+  back.onclick=closeDrawer;
+  document.getElementById('drawerClose').onclick=closeDrawer;
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeDrawer();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeDrawer();
+    if(e.target.matches('input,select,textarea'))return;
+    if(e.key==='ArrowRight'&&current<pages.length-1)go(current+1);
+    if(e.key==='ArrowLeft'&&current>0)go(current-1);
+  });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
