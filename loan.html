@@ -3,125 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@500;700;800&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <title>LOAN解剖図鑑 — LOAN Protocol / Metal X Lending</title>
 <style>
 :root{
-  --bg:#f4f4f8; --panel:#ffffff; --panel2:#eceaf6; --ink:#17142b; --muted:#5d5878;
-  --line:#d9d5ea; --accent:#6d28d9; --accent2:#db2777; --good:#047857; --bad:#b91c1c; --warn:#b45309;
-  --chip:#ede9fe;
-}
-@media (prefers-color-scheme: dark){
-  :root{--bg:#0d0b1a;--panel:#17142b;--panel2:#1f1a3a;--ink:#f1efff;--muted:#a7a2c7;--line:#322b57;--accent:#a78bfa;--accent2:#f472b6;--good:#34d399;--bad:#f87171;--warn:#fbbf24;--chip:#2a2350;}
+  --bg:#060f18; --hero:#071522; --panel:#0b1a28; --panel2:#0e2133; --ink:#e9f2f8;
+  --muted:#9db4c6; --faint:#6e879c; --line:#1d3448; --line2:#27465f;
+  --teal:#39c6c9;
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display-num:"Cormorant Garamond","Shippori Mincho B1",serif; --teal-dim:#1f7f86; --amber:#f2a93b; --red:#ff8a7a; --green:#63d69a;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-a{color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
-.hero{background:linear-gradient(135deg,#2e1065,#6d28d9 55%,#be185d);color:#fff;border-radius:24px;padding:34px 26px;margin-top:8px}
-.hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:999px;font-size:.82rem}
-.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.2;margin:.35em 0 .25em}
-.hero p{margin:.4em 0;max-width:46em;color:#ede9fe}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat b{display:block;font-size:1.35rem;line-height:1.3}
-.stat span{color:var(--muted);font-size:.85rem}
-nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
-nav.toc a{background:var(--chip);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.9rem;min-height:36px;display:inline-flex;align-items:center}
-section{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin:18px 0}
-h2{font-size:1.5rem;line-height:1.35;margin:.1em 0 .6em}
-h3{font-size:1.12rem;margin:1.3em 0 .4em}
-p{margin:.55em 0}
-ul,ol{margin:.4em 0;padding-left:1.4em}
-li{margin:.3em 0}
-.muted{color:var(--muted);font-size:.92rem}
-.callout{background:var(--panel2);border-radius:14px;padding:14px 16px;margin:14px 0}
-.callout.warn{outline:2px solid var(--warn)}
-.callout.bad{outline:2px solid var(--bad)}
-.callout.good{outline:2px solid var(--good)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--panel2);border-radius:16px;padding:16px}
-.card h3{margin-top:0}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar-row{display:grid;grid-template-columns:130px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
-.bar{height:16px;background:var(--panel2);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
-.flow .step{flex:1 1 150px;background:var(--panel2);border-radius:14px;padding:14px;text-align:center}
-.flow .arrow{align-self:center;font-size:1.3rem;color:var(--accent)}
-label{display:block;font-size:.92rem;color:var(--muted);margin:12px 0 4px}
-input[type=number],input[type=range],select{width:100%;min-height:44px;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-button{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:1rem;cursor:pointer}
-@media (prefers-color-scheme: dark){button{color:#17142b;font-weight:700}}
-.result{background:var(--panel2);border-radius:14px;padding:14px 16px;margin-top:14px;font-variant-numeric:tabular-nums}
-.result b{font-size:1.15rem}
-.timeline{border-left:3px solid var(--line);padding-left:18px;margin:12px 0}
-.timeline div{margin:14px 0;position:relative}
-.timeline div::before{content:"";position:absolute;left:-25px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
-.timeline time{font-weight:700;color:var(--accent)}
-details{border-bottom:1px solid var(--line);padding:8px 0}
-summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
-.src{font-size:.88rem}
-.src li{margin:.45em 0;word-break:break-all}
-.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
-/* --- 章ページ切り替え＋いつでも開けるメニュー --- */
-.wrap{padding-bottom:110px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.9;font-weight:400;padding-bottom:calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+::selection{background:var(--teal-dim);color:#fff}
+a{color:var(--teal);text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ===== 表紙 ===== */
+.hero{background:var(--hero);color:#eef7fb;border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1080px;margin:0 auto;padding:52px 20px 0}
+.eyebrow{font-family:var(--mono);letter-spacing:.16em;font-size:.76rem;color:#7fe3df;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-size:clamp(2.7rem,8vw,5.1rem);line-height:1.15;margin:.3em 0 .34em;font-weight:800;letter-spacing:.015em}
+.lede{font-family:var(--serif);font-weight:500;font-size:clamp(1.02rem,2.4vw,1.24rem);line-height:2.05;max-width:44em;color:#c9dbe8;margin:0 0 1em;letter-spacing:.02em}
+.lede strong{color:#fff;font-weight:700}
+.snapshot{color:var(--faint);font-size:.85rem;margin:0 0 34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-bottom:0}
+.stat{background:#0a1c2c;padding:18px 18px 16px}
+.stat b{display:block;font-family:var(--display-num);font-size:clamp(1.32rem,5.2vw,2.15rem);line-height:1.15;color:#fff;font-weight:600;letter-spacing:.01em}
+.stat span{color:#93aec2;font-size:.84rem;line-height:1.5;display:block;margin-top:4px}
+.stat b.neg{color:var(--red)}
+
+/* ===== 本文レイアウト ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:36px 20px 40px}
 .page-hidden{display:none!important}
-.chapter-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
-.chapter-list a{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);min-height:56px}
-.chapter-list a b{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem}
-.chapter-list a span{font-weight:600;line-height:1.4}
-.pager{display:flex;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
-.pager button{flex:1;min-height:56px;font-size:.98rem;line-height:1.35}
-.pager button.ghost{background:var(--panel2);color:var(--ink)}
-.pager button:disabled{opacity:.35;cursor:default}
-.fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;min-height:60px;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#6d28d9,#be185d);color:#fff;font-weight:700;font-size:1.05rem;box-shadow:0 8px 24px rgba(23,20,43,.35)}
-.fab small{display:block;font-size:.72rem;font-weight:600;opacity:.85;line-height:1.2}
-.drawer-back{position:fixed;inset:0;background:rgba(13,11,26,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
-.drawer-back.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--panel);color:var(--ink);z-index:71;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(13,11,26,.3)}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
-.drawer-head strong{font-size:1.1rem}
-.drawer-head button{background:var(--panel2);color:var(--ink);min-width:48px;min-height:48px;border-radius:50%;font-size:1.1rem;padding:0}
-.drawer nav{overflow-y:auto;padding:10px 12px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.drawer nav a{display:flex;gap:12px;align-items:center;padding:13px 12px;border-radius:12px;text-decoration:none;color:var(--ink);min-height:54px;line-height:1.4}
-.drawer nav a b{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.85rem}
-.drawer nav a.current{background:var(--chip);font-weight:700}
-.drawer nav a.current b{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-@media (prefers-reduced-motion: reduce){.drawer,.drawer-back{transition:none}}
-@media(max-width:560px){.bar-row{grid-template-columns:96px 1fr 62px}section{padding:20px 16px}th,td{padding:8px 5px}table{table-layout:fixed}td,th{word-break:break-word}.num{white-space:normal}.pager{flex-direction:column}.pager button{width:100%}}
+.cover-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.cover-head h2{margin:0}
+.cover-note{color:var(--muted);font-size:.92rem;margin:.2em 0 18px;max-width:44em}
+.chapter-list{border-top:1px solid var(--line)}
+.chapter-list a{display:flex;align-items:center;gap:18px;padding:17px 10px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:60px}
+.chapter-list a:hover{background:var(--panel)}
+.chapter-list a b{font-family:var(--mono);font-weight:600;color:var(--teal);font-size:.95rem;flex:0 0 auto}
+.chapter-list a span{font-family:var(--serif);font-weight:700;font-size:1.12rem;line-height:1.5;letter-spacing:.02em}
+.chapter-list a i{margin-left:auto;font-style:normal;color:var(--faint);flex:0 0 auto}
+.chapter-list a:hover i{color:var(--teal)}
+
+section{padding:6px 0 34px}
+h2{font-family:var(--serif);font-size:clamp(1.7rem,4.5vw,2.45rem);line-height:1.4;margin:.1em 0 .7em;font-weight:700;letter-spacing:.02em}
+h2 .no{font-family:var(--mono);font-weight:600;color:var(--teal);font-size:.52em;vertical-align:.42em;margin-right:.7em;letter-spacing:.05em}
+h3{font-family:var(--sans);font-size:1.18rem;margin:1.7em 0 .5em;line-height:1.5;font-weight:700;letter-spacing:.02em}
+p{margin:.55em 0 1em}
+ul,ol{margin:.4em 0 1.1em;padding-left:1.4em}
+li{margin:.35em 0}
+.muted{color:var(--muted);font-size:.92rem}
+strong{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin-top:0;font-size:1.1rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.callout{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:18px 20px;margin:20px 0}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-color:#6b4d1c}
+.callout.bad{border-color:#6e352c}
+.callout.good{border-color:#245c40}
+.callout.warn strong{color:var(--amber)}
+.callout.bad strong{color:var(--red)}
+.callout.good strong{color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:.96rem}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top}
+th{color:var(--faint);font-weight:700;font-size:.85rem;letter-spacing:.04em}
+.num{text-align:right;font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:190px 1fr 70px;gap:14px;align-items:center;margin:11px 0;font-size:.94rem}
+.bar{height:14px;background:#12283c;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.flow .step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;line-height:1.7}
+.flow .step strong{display:block;margin-bottom:4px}
+.flow .arrow{align-self:center;font-size:1.25rem;color:var(--teal);font-weight:900}
+label{display:block;font-size:.92rem;font-weight:700;color:var(--muted);margin:16px 0 6px}
+input[type=number],select{width:100%;min-height:50px;font-size:1rem;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--teal)}
+.result{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:18px 20px;margin-top:18px;font-variant-numeric:tabular-nums;line-height:1.9}
+.result b{color:var(--teal);font-family:var(--mono);font-weight:600;font-size:1.05rem}
+.timeline{border-left:2px solid var(--line);padding-left:24px;margin:16px 0 16px 8px}
+.timeline div{margin:0 0 24px;position:relative}
+.timeline div::before{content:"";position:absolute;left:-32px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.timeline time{font-family:var(--mono);font-weight:600;color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+.src{font-size:.9rem}
+.src li{margin:.5em 0;word-break:break-all}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+
+/* ===== 前へ／次へ ===== */
+.pager{display:flex;gap:12px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.pager button{flex:1;min-height:60px;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:.97rem;line-height:1.4;text-align:left}
+.pager button:last-child{background:#e9f2f8;color:#071522;border-color:#e9f2f8;font-weight:700;text-align:right}
+.pager button:hover{border-color:var(--teal)}
+
+/* ===== 下部固定の章バー＋目次シート ===== */
+.chapter-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;gap:6px;width:min(680px,calc(100% - 24px));background:rgba(11,26,40,.94);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:18px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.chapter-bar button{border:0;background:transparent;color:var(--ink);border-radius:12px;min-height:56px;padding:6px 14px}
+#prevChapter,#nextChapter{flex:0 0 auto;font-weight:700;white-space:nowrap}
+#prevChapter:hover,#nextChapter:hover{background:var(--panel2)}
+#prevChapter:disabled,#nextChapter:disabled{opacity:.3;cursor:default;background:transparent}
+.menu-open{flex:1 1 auto;min-width:0;background:#e9f2f8;color:#071522;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.menu-label{font-size:.76rem;font-weight:700;opacity:.65;letter-spacing:.06em}
+.current-chapter{font-weight:900;font-size:1rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-overlay{position:fixed;inset:0;z-index:70;background:rgba(3,10,17,.66)}
+.menu-overlay[hidden]{display:none}
+.menu-sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(680px,100%);max-height:min(86dvh,800px);background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
+.menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.menu-head strong{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.35;color:#fff;font-weight:700;letter-spacing:.03em}
+.menu-head span{color:var(--muted);font-size:.88rem}
+#menuClose{flex:0 0 auto;width:46px;height:46px;border:1px solid var(--line2);border-radius:50%;background:var(--panel2);color:var(--ink);font-size:1.05rem}
+.menu-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0}
+.menu-list a{display:flex;align-items:center;gap:16px;padding:15px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:500;font-size:1.06rem;line-height:1.5;letter-spacing:.02em;border-bottom:1px solid var(--line);min-height:56px}
+.menu-list a:last-child{border-bottom:0}
+.menu-list a:hover{background:var(--panel2)}
+.menu-list a b{font-family:var(--mono);font-weight:600;color:var(--teal);flex:0 0 auto}
+.menu-list a.current{background:var(--panel2);font-weight:700}
+.menu-list a.current::after{content:"現在";margin-left:auto;flex:0 0 auto;font-size:.74rem;font-weight:700;color:var(--teal);border:1px solid var(--teal-dim);border-radius:999px;padding:1px 9px}
+@media print{.chapter-bar,.menu-overlay{display:none!important}}
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-inner{padding-top:40px}
+  .bar-row{grid-template-columns:1fr 58px}
+  .bar-row .bar{grid-column:1/-1;order:3}
+  .flow{flex-direction:column}
+  .flow .arrow{transform:rotate(90deg)}
+  .pager{flex-direction:column}
+  .pager button{text-align:left}
+  .pager button:last-child{text-align:left}
+  table{table-layout:fixed;font-size:.9rem}
+  th,td{padding:9px 6px;word-break:break-word}
+  .num{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 書体の使い分け ===== */
+.snapshot,.cover-note,.muted,.stat span{font-family:var(--sans)}
+.callout{font-size:.98rem}
+summary{font-family:var(--sans);letter-spacing:.02em}
+th{font-family:var(--sans)}
+td .num,th.num{font-family:var(--mono)}
+.bar-row .num{font-size:.9rem}
+.chapter-bar button,.pager button,label{font-family:var(--sans)}
+.current-chapter{letter-spacing:.02em}
+.hero h1 .latin{font-family:var(--display-num);font-weight:600;letter-spacing:.04em}
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <header class="hero">
-  <span class="tag">XPR Network × Metal X Lending</span>
-  <h1>LOAN解剖図鑑</h1>
-  <p>LOANは、XPR Network上のレンディング市場「LOAN Protocol（Metal X Lending）」のガバナンス／報酬トークンです。預ける人と借りる人を、銀行なしでスマートコントラクトがつなぐ。その仕組み、供給量、ステーキング、ガバナンス、事故歴、投資として見るべき数字まで、一通り掘り下げます。</p>
-  <p style="font-size:.88rem">数値は2026年12月25日時点のスナップショット。価格・利回りは日々変わります。投資助言ではありません。</p>
+  <div class="hero-inner">
+    <div class="eyebrow">XPR Network · Metal X Lending · LOAN</div>
+    <h1><span class="latin">LOAN</span>解剖図鑑</h1>
+    <p class="lede">LOANは、XPR Network上のレンディング市場「LOAN Protocol（Metal X Lending）」のガバナンス／報酬トークンです。預ける人と借りる人を、銀行なしでスマートコントラクトがつなぐ。<strong>その仕組み、供給量、ステーキング、ガバナンス、事故歴、投資として見るべき数字まで</strong>、一通り掘り下げます。</p>
+    <p class="snapshot">数値は2026年12月25日時点のスナップショット。価格・利回りは日々変わります。投資助言ではありません。</p>
+    <div class="stats" aria-label="市場スナップショット">
+      <div class="stat"><b>約 $0.00021</b><span>価格（2026-12-25）</span></div>
+      <div class="stat"><b>約 $7.1M</b><span>時価総額（流通分ベース）</span></div>
+      <div class="stat"><b>約 $24〜26M</b><span>発行済み全体の評価額</span></div>
+      <div class="stat"><b>約1,229億</b><span>発行済み供給量（オンチェーン）</span></div>
+      <div class="stat"><b>79.8B（64.9%）</b><span>ステーキング中</span></div>
+      <div class="stat"><b>25,406</b><span>ホルダー数</span></div>
+      <div class="stat"><b>約 $5.5〜7.3万/日</b><span>24時間出来高</span></div>
+      <div class="stat"><b class="neg">ATH比 −92.5%</b><span>最高値 $0.002788（2025-08-09）</span></div>
+    </div>
+  </div>
 </header>
 
-<div class="stats">
-  <div class="stat"><b>約 $0.00021</b><span>価格（2026-12-25）</span></div>
-  <div class="stat"><b>約 $7.1M</b><span>時価総額（流通分ベース）</span></div>
-  <div class="stat"><b>約 $24〜26M</b><span>発行済み全体の評価額</span></div>
-  <div class="stat"><b>約1,229億</b><span>発行済み供給量（オンチェーン）</span></div>
-  <div class="stat"><b>79.8B（64.9%）</b><span>ステーキング中</span></div>
-  <div class="stat"><b>25,406</b><span>ホルダー数</span></div>
-  <div class="stat"><b>約 $5.5〜7.3万/日</b><span>24時間出来高</span></div>
-  <div class="stat"><b class="neg">ATH比 −92.5%</b><span>最高値 $0.002788（2025-08-09）</span></div>
+<div class="wrap">
+<div id="coverIntro">
+  <div class="cover-head"><h2>章を選んで読む</h2></div>
+  <p class="cover-note">全13章を1章ずつ表示します。読みたい章を押してください。画面下のバーから、どの章にいてもいつでも目次を開けます。</p>
+  <nav class="chapter-list" id="chapterList" aria-label="章一覧"></nav>
 </div>
-
-<h2 style="margin-top:22px">章を選んで読む</h2>
-<p class="muted">全13章を1章ずつ表示します。読みたい章を押してください。画面右下の「メニュー」ボタンは、どの章からでもいつでも開けます。</p>
-<nav class="chapter-list" id="chapterList" aria-label="章一覧"></nav>
-
 <section id="what">
   <h2>1. LOANとは何か — まず全体像</h2>
   <p>LOAN Protocolは、旧名Proton Lend、現在はMetal X Lendingとも呼ばれる、<strong>過剰担保型の分散型レンディング市場</strong>です。2021年にローンチし、XPR Network（旧Proton）上で動いています。開発の中心は、サンフランシスコの金融テクノロジー企業Metallicusです。</p>
@@ -360,13 +424,17 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 
 </div>
 
-<button class="fab" id="menuFab" aria-haspopup="true" aria-expanded="false"><small id="fabPos">表紙</small>☰ メニュー</button>
-<div class="drawer-back" id="drawerBack"></div>
-<aside class="drawer" id="drawer" aria-label="章メニュー" aria-hidden="true">
-  <div class="drawer-head"><strong>章メニュー</strong><button id="drawerClose" aria-label="メニューを閉じる">✕</button></div>
-  <nav id="drawerNav"></nav>
-</aside>
-
+<div class="chapter-bar">
+  <button id="prevChapter">← 前へ</button>
+  <button id="menuOpen" class="menu-open" aria-haspopup="true" aria-expanded="false"><span class="menu-label">☰ 目次を開く</span><span class="current-chapter" id="currentChapter">表紙・章一覧</span></button>
+  <button id="nextChapter">次へ →</button>
+</div>
+<div class="menu-overlay" id="menuOverlay" hidden>
+  <div class="menu-sheet" role="dialog" aria-modal="true" aria-label="章メニュー">
+    <div class="menu-head"><div><strong>LOAN解剖図鑑</strong><span>全13章 — 読みたい章を選んでください</span></div><button id="menuClose" aria-label="メニューを閉じる">✕</button></div>
+    <nav class="menu-list" id="drawerNav"></nav>
+  </div>
+</div>
 <script>
 function fmt(n,d){return n.toLocaleString('ja-JP',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d==null?0:d});}
 function calc(){
@@ -405,61 +473,64 @@ calc();
 /* --- 章ページ切り替え --- */
 (function(){
   var sections=[].slice.call(document.querySelectorAll('section[id]'));
-  var coverEls=[document.querySelector('.hero'),document.querySelector('.stats'),
-    document.querySelector('.wrap > h2'),document.querySelector('.wrap > p.muted'),
-    document.getElementById('chapterList')];
-  var pages=[{id:'top',title:'表紙・章一覧'}].concat(sections.map(function(s){
-    var h=s.querySelector('h2');
-    return {id:s.id,title:h?h.textContent.replace(/^\s*\d+\.\s*/,''):s.id,el:s};
+  var coverEls=[document.querySelector('.hero'),document.getElementById('coverIntro')];
+  function pad(n){return (n<10?'0':'')+n;}
+  var pages=[{id:'top',title:'表紙・章一覧'}].concat(sections.map(function(s,i){
+    var h=s.querySelector('h2'), raw=h?h.textContent.trim():s.id;
+    var m=raw.match(/^\d+\.\s*(.*)$/), title=m?m[1]:raw;
+    if(h){h.textContent='';var no=document.createElement('span');no.className='no';
+      no.textContent=pad(i+1);h.appendChild(no);h.appendChild(document.createTextNode(title));}
+    return {id:s.id,title:title,el:s};
   }));
   var current=0;
 
-  /* 表紙の章一覧 */
   var list=document.getElementById('chapterList');
   pages.slice(1).forEach(function(p,i){
     var a=document.createElement('a');a.href='#'+p.id;
-    a.innerHTML='<b>'+(i+1)+'</b><span></span>';
+    a.innerHTML='<b>'+pad(i+1)+'</b><span></span><i>→</i>';
     a.querySelector('span').textContent=p.title;
     list.appendChild(a);
   });
 
-  /* ドロワーメニュー */
   var nav=document.getElementById('drawerNav');
   pages.forEach(function(p,i){
-    var a=document.createElement('a');a.href='#'+p.id;a.dataset.idx=i;
-    a.innerHTML='<b>'+(i===0?'⌂':i)+'</b><span></span>';
+    var a=document.createElement('a');a.href='#'+p.id;
+    a.innerHTML='<b>'+pad(i)+'</b><span></span>';
     a.querySelector('span').textContent=p.title;
     nav.appendChild(a);
   });
 
-  /* 各章の末尾に前へ／次へ */
   sections.forEach(function(s,i){
     var idx=i+1, pager=document.createElement('div');pager.className='pager';
     var prev=pages[idx-1], next=pages[idx+1];
-    var b1=document.createElement('button');b1.className='ghost';
+    var b1=document.createElement('button');
     b1.textContent='← '+(idx-1===0?'表紙へ戻る':'前の章：'+prev.title);
     b1.onclick=function(){go(idx-1);};
     pager.appendChild(b1);
     var b2=document.createElement('button');
     if(next){b2.textContent='次の章：'+next.title+' →';b2.onclick=function(){go(idx+1);};}
-    else{b2.textContent='表紙・章一覧へ戻る ⌂';b2.onclick=function(){go(0);};}
+    else{b2.textContent='表紙・章一覧へ戻る →';b2.onclick=function(){go(0);};}
     pager.appendChild(b2);
     s.appendChild(pager);
   });
 
+  var prevBtn=document.getElementById('prevChapter'),
+      nextBtn=document.getElementById('nextChapter'),
+      curLabel=document.getElementById('currentChapter');
   function show(idx){
     current=Math.max(0,Math.min(pages.length-1,idx));
     coverEls.forEach(function(el){if(el)el.classList.toggle('page-hidden',current!==0);});
     sections.forEach(function(s,i){s.classList.toggle('page-hidden',current!==i+1);});
     [].forEach.call(nav.children,function(a,i){a.classList.toggle('current',i===current);});
-    document.getElementById('fabPos').textContent=
-      current===0?'表紙':current+' / '+(pages.length-1)+'章';
+    curLabel.textContent=pages[current].title;
+    prevBtn.disabled=current===0;
+    nextBtn.disabled=current===pages.length-1;
     window.scrollTo(0,0);
   }
   function go(idx){
     var id=pages[idx].id;
     if(location.hash==='#'+id){show(idx);}else{location.hash=id;}
-    closeDrawer();
+    closeMenu();
   }
   function fromHash(){
     var id=(location.hash||'#top').slice(1);
@@ -467,27 +538,27 @@ calc();
     show(idx<0?0:idx);
   }
   window.addEventListener('hashchange',fromHash);
+  prevBtn.onclick=function(){if(current>0)go(current-1);};
+  nextBtn.onclick=function(){if(current<pages.length-1)go(current+1);};
 
-  /* ドロワー開閉 */
-  var drawer=document.getElementById('drawer'),back=document.getElementById('drawerBack'),
-      fab=document.getElementById('menuFab');
-  function openDrawer(){
-    drawer.classList.add('open');back.classList.add('open');
-    drawer.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');
+  var overlay=document.getElementById('menuOverlay'),
+      openBtn=document.getElementById('menuOpen');
+  function openMenu(){
+    overlay.hidden=false;openBtn.setAttribute('aria-expanded','true');
     document.body.style.overflow='hidden';
     var cur=nav.querySelector('a.current');if(cur)cur.scrollIntoView({block:'center'});
+    document.getElementById('menuClose').focus();
   }
-  function closeDrawer(){
-    drawer.classList.remove('open');back.classList.remove('open');
-    drawer.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');
+  function closeMenu(){
+    overlay.hidden=true;openBtn.setAttribute('aria-expanded','false');
     document.body.style.overflow='';
   }
-  fab.onclick=openDrawer;
-  back.onclick=closeDrawer;
-  document.getElementById('drawerClose').onclick=closeDrawer;
-  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeDrawer();});
+  openBtn.onclick=openMenu;
+  document.getElementById('menuClose').onclick=closeMenu;
+  overlay.addEventListener('click',function(e){if(e.target===overlay)closeMenu();});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape')closeDrawer();
+    if(e.key==='Escape')closeMenu();
     if(e.target.matches('input,select,textarea'))return;
     if(e.key==='ArrowRight'&&current<pages.length-1)go(current+1);
     if(e.key==='ArrowLeft'&&current>0)go(current-1);
