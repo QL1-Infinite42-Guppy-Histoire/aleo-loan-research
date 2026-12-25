@@ -11,15 +11,15 @@
 <style>
 :root{color-scheme:light dark;--bg:#fff2f8;--bg2:#efe7ff;--card:#ffffff;--ink:#3b2358;--sub:#7a6396;--line:#3b2358;--pink:#ff5da2;--purple:#7c4dff;--sky:#29b6f6;--mint:#2fd4a7;--yellow:#ffc93c;--warn:#8a5200;--warnbg:#fff3cf;--goodbg:#dcf7ec;--badbg:#ffe0ec;--chip:#e9e2ff;--shadow:rgba(59,35,88,.9)}
 @media(prefers-color-scheme:dark){:root{--bg:#241536;--bg2:#2e1b47;--card:#352052;--ink:#fdf4ff;--sub:#cbb8e8;--line:#0f0820;--warn:#ffd98a;--warnbg:#4a3510;--goodbg:#123f31;--badbg:#4d1c33;--chip:#452a6e;--shadow:rgba(0,0,0,.85)}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:calc(190px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body{margin:0;color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.9;font-size:16px;background:radial-gradient(circle at 12px 12px,rgba(255,93,162,.20) 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle at 34px 34px,rgba(41,182,246,.18) 5px,transparent 6px) 0 0/44px 44px,linear-gradient(180deg,var(--bg),var(--bg2))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.8;font-size:16px;background:radial-gradient(circle at 12px 12px,rgba(255,93,162,.20) 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle at 34px 34px,rgba(41,182,246,.18) 5px,transparent 6px) 0 0/44px 44px,linear-gradient(180deg,var(--bg),var(--bg2))}
 a{color:#b83280;word-break:break-all;font-weight:700}
 @media(prefers-color-scheme:dark){a{color:#ff9ec7}}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
 /* ===== hero : game title screen ===== */
-header.hero{padding:26px 16px 8px}
+header.hero{padding:16px 16px 4px}
 .hero-card{max-width:900px;margin:0 auto;background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
-.hero-text{padding:28px 26px 24px;position:relative}
+.hero-text{padding:22px 24px 18px;position:relative}
 .game-label{font-family:"DotGothic16",monospace;display:inline-block;background:var(--ink);color:#ffe66d;border-radius:8px;padding:4px 12px;font-size:14px;letter-spacing:.06em;transform:rotate(-1.5deg)}
 @media(prefers-color-scheme:dark){.game-label{background:#0f0820}}
 .hero h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;margin:14px 0 4px;font-size:clamp(38px,9vw,58px);line-height:1.15}
@@ -41,14 +41,14 @@ header.hero{padding:26px 16px 8px}
 .hero-img .sticker{position:absolute;left:12px;bottom:14px;background:var(--yellow);color:#3b2358;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;border:3px solid var(--line);border-radius:999px;padding:5px 16px;transform:rotate(-4deg);box-shadow:0 4px 0 var(--shadow);font-size:15px}
 .hero .note{font-size:12.5px;color:var(--sub);margin-top:14px}
 /* ===== main / chapters ===== */
-main{padding:18px 0 calc(220px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-section.chapter{display:none;background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 8px 0 var(--shadow);padding:24px 22px 28px;margin-top:14px}
+main.wrap{padding:14px 16px calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+section.chapter{display:none;background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 8px 0 var(--shadow);padding:20px 22px 20px;margin-top:12px}
 section.chapter.active{display:block;animation:pop .3s ease}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){section.chapter.active{animation:none}html{scroll-behavior:auto}}
 .chapnum{font-family:"DotGothic16",monospace;display:inline-block;background:var(--purple);color:#fff;border:2px solid var(--line);border-radius:8px;padding:2px 14px;font-size:15px;box-shadow:0 3px 0 var(--shadow);transform:rotate(-1deg);margin:0}
 h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(25px,6vw,34px);line-height:1.35;margin:12px 0 8px}
-h3{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;margin:28px 0 10px;display:flex;align-items:center;gap:9px}
+h3{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;margin:20px 0 8px;display:flex;align-items:center;gap:9px}
 h3::before{content:"★";color:var(--pink);font-size:20px;text-shadow:1.5px 1.5px 0 var(--yellow)}
 .guide{display:flex;gap:12px;align-items:flex-start;margin:16px 0 4px}
 .guide img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:70% 16%;border:3px solid var(--line);box-shadow:0 4px 0 var(--shadow);flex:none;background:#efe7ff}
@@ -57,20 +57,20 @@ h3::before{content:"★";color:var(--pink);font-size:20px;text-shadow:1.5px 1.5p
 .guide .bubble::after{content:"";position:absolute;left:-8px;top:24px;border:5px solid transparent;border-right:7px solid var(--chip)}
 .guide .who{font-family:"DotGothic16",monospace;font-size:12px;color:var(--purple);display:block}
 @media(prefers-color-scheme:dark){.guide .who{color:#c4a8ff}}
-.card{background:var(--bg);border:2.5px solid var(--line);border-radius:20px;padding:16px 18px;margin:14px 0;box-shadow:0 5px 0 var(--shadow)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--bg);border:2.5px solid var(--line);border-radius:20px;padding:13px 16px;margin:12px 0;box-shadow:0 5px 0 var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .stat{border:2.5px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:0 5px 0 var(--shadow);background:var(--card);position:relative;overflow:hidden}
 .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:var(--pink)}
 .stat:nth-child(2)::before{background:var(--sky)}.stat:nth-child(3)::before{background:var(--mint)}.stat:nth-child(4)::before{background:var(--yellow)}
 .stat b{display:block;font-family:"DotGothic16",monospace;font-size:23px;line-height:1.4;margin-top:6px}
 .stat span{font-size:13px;color:var(--sub);font-weight:700}
-table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:14.5px;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 0 var(--shadow)}
-th,td{padding:10px 12px;text-align:left;vertical-align:top;word-break:break-word;border-bottom:2px solid var(--chip)}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;font-size:14.5px;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 0 var(--shadow)}
+th,td{padding:8px 11px;text-align:left;vertical-align:top;word-break:break-word;border-bottom:2px solid var(--chip)}
 tr:last-child td{border-bottom:none}
 th{background:var(--purple);color:#fff;font-family:"Zen Maru Gothic",sans-serif}
 td:first-child{font-weight:800}
 tbody tr:nth-child(even) td{background:var(--bg)}
-.callout{border:2.5px solid var(--line);border-radius:18px;padding:14px 17px;margin:18px 0;box-shadow:0 5px 0 var(--shadow);position:relative}
+.callout{border:2.5px solid var(--line);border-radius:18px;padding:12px 16px;margin:13px 0;box-shadow:0 5px 0 var(--shadow);position:relative}
 .callout.warn{background:var(--warnbg);color:var(--warn)}
 .callout.good{background:var(--goodbg)}
 .callout.bad{background:var(--badbg)}
@@ -79,22 +79,22 @@ ul,ol{padding-left:1.4em}li{margin:6px 0}
 li::marker{color:var(--pink);font-weight:900}
 .small{font-size:13px;color:var(--sub)}
 /* quest map toc */
-.toc{list-style:none;padding:0;margin:14px 0}
+.toc{list-style:none;padding:0;margin:10px 0}
 .toc li{margin:0}
-.toc button{width:100%;text-align:left;background:var(--card);color:var(--ink);border:2.5px solid var(--line);border-radius:18px;padding:13px 44px 13px 16px;margin:9px 0;font-size:16.5px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;cursor:pointer;min-height:58px;box-shadow:0 5px 0 var(--shadow);position:relative}
+.toc button{width:100%;text-align:left;background:var(--card);color:var(--ink);border:2.5px solid var(--line);border-radius:18px;padding:10px 42px 10px 14px;margin:6px 0;font-size:16.5px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;cursor:pointer;min-height:54px;box-shadow:0 5px 0 var(--shadow);position:relative}
 .toc button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
 .toc button::after{content:"▶";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--pink);font-size:17px}
-.toc .n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;border:2.5px solid var(--line);font-family:"DotGothic16",monospace;font-size:17px;margin-right:11px;vertical-align:middle}
+.toc .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;border:2.5px solid var(--line);font-family:"DotGothic16",monospace;font-size:17px;margin-right:11px;vertical-align:middle}
 .toc li:nth-child(4n+2) .n{background:var(--sky)}.toc li:nth-child(4n+3) .n{background:var(--mint)}.toc li:nth-child(4n) .n{background:var(--yellow);color:#3b2358}
-.toc .d{display:block;font-size:13px;color:var(--sub);margin:3px 0 0 49px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700}
+.toc .d{display:block;font-size:13px;color:var(--sub);margin:1px 0 0 45px;line-height:1.55;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700}
 /* EXP bar */
-.exp-wrap{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--shadow);padding:12px 16px;margin-top:18px}
+.exp-wrap{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--shadow);padding:10px 16px;margin-top:0}
 .exp-head{display:flex;justify-content:space-between;gap:10px;font-family:"DotGothic16",monospace;font-size:15px;flex-wrap:wrap}
 .progress{height:18px;background:var(--chip);border:2.5px solid var(--line);border-radius:99px;margin:8px 0 2px;overflow:hidden}
 .progress i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--pink) 0 14px,#ff8fbc 14px 28px);border-radius:99px;transition:width .35s ease}
 /* bottom game menu */
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:9px;max-width:900px;margin:0 auto;padding:22px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
-nav.bottom button{flex:1;min-height:58px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15.5px;cursor:pointer;padding:8px 4px;box-shadow:0 6px 0 var(--shadow)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:9px;max-width:900px;margin:0 auto;padding:14px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
+nav.bottom button{flex:1;min-height:54px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15.5px;cursor:pointer;padding:8px 4px;box-shadow:0 6px 0 var(--shadow)}
 nav.bottom button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--shadow)}
 nav.bottom button.primary{flex:1.35;background:var(--pink);color:#fff;font-size:17px}
 nav.bottom button:disabled{opacity:1;background:var(--chip);color:var(--sub);box-shadow:0 3px 0 var(--shadow)}
@@ -115,10 +115,10 @@ label{font-weight:800;display:block;margin:15px 0 5px;font-family:"Zen Maru Goth
 .src{font-size:13.5px}.src li{margin:8px 0}
 @media(max-width:640px){
 .hero-card{grid-template-columns:1fr}
-.hero-img{order:-1;min-height:300px;height:46vw;max-height:360px}
+.hero-img{order:-1;min-height:230px;height:54vw;max-height:310px}
 .speech::after{right:auto;left:38px;top:-16px;border:8px solid transparent;border-bottom:12px solid var(--line)}
 .speech::before{right:auto;left:41px;top:-9px;border:6px solid transparent;border-bottom:9px solid var(--bg)}
-section.chapter{padding:20px 16px 24px}
+section.chapter{padding:16px 15px 18px}
 table{font-size:13.5px}th,td{padding:8px 9px}
 nav.bottom button{font-size:13.5px;white-space:nowrap}nav.bottom button.primary{font-size:14.5px;flex:1.6}
 }
