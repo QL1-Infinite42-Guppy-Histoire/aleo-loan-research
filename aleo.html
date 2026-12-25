@@ -9,7 +9,7 @@
 <meta name="description" content="プライバシー特化L1 Aleoを、技術構造、選択的開示、提携、ステーブルコイン、トークノミクス、価格、リスクまで出典付きで詳しく解説。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef2f5; --panel:#ffffff; --panel2:#e6edf2; --ink:#10202e; --muted:#52687a;
@@ -100,6 +100,62 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 footer{border-top:1px solid var(--line);padding:28px 20px 50px;color:var(--muted)}
 footer div{max-width:1180px;margin:auto}
 
+/* --- typography: serif display / gothic body & UI / mono data --- */
+:root{
+  --font-serif:"Playfair Display","Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","Zen Kaku Gothic New",monospace;
+}
+body{font-family:var(--font-body);font-weight:400;line-height:1.9;letter-spacing:.012em}
+@media (prefers-color-scheme:dark){body{font-weight:500}}
+strong,b{font-weight:900}
+.mono{font-family:var(--font-mono)}
+::selection{background:var(--teal);color:#fff}
+
+/* hero — atlas cover voice */
+.eyebrow{font-family:var(--font-mono);font-weight:500;font-size:.72rem;letter-spacing:.24em}
+h1{font-family:var(--font-serif);font-weight:800;font-size:clamp(2.6rem,7.5vw,5.4rem);line-height:1.16;letter-spacing:.012em;font-feature-settings:"palt" 1;text-wrap:balance}
+.lede{font-family:var(--font-serif);font-weight:600;line-height:1.95;letter-spacing:.02em}
+.lede strong{font-weight:800;color:#fff}
+.stat b{font-family:var(--font-serif);font-weight:700;font-size:clamp(1.55rem,3.2vw,2.3rem);letter-spacing:.01em}
+.stat span{font-weight:500;letter-spacing:.09em}
+.snapshot{font-family:var(--font-mono);font-size:.76rem;line-height:1.75;letter-spacing:.02em}
+
+/* chapters — mincho headings, gothic subheads */
+h2{font-family:var(--font-serif);font-weight:800;letter-spacing:.03em;font-feature-settings:"palt" 1;text-wrap:balance;padding-bottom:.38em;border-bottom:1px solid var(--line)}
+h2 .no{font-family:var(--font-mono);font-weight:600;letter-spacing:.08em}
+h3{font-weight:900;letter-spacing:.025em;font-feature-settings:"palt" 1}
+p{text-wrap:pretty}
+nav.toc strong{font-family:var(--font-serif);font-weight:800;font-size:1.12rem;letter-spacing:.14em}
+nav.toc a{font-weight:500;letter-spacing:.02em}
+nav.toc a.active{font-weight:900}
+
+/* editorial voice — verdicts & callouts speak in mincho */
+.verdict p{font-family:var(--font-serif);font-weight:600;font-size:1.06rem;line-height:2;letter-spacing:.018em}
+.verdict strong{font-weight:800}
+.callout{font-family:var(--font-serif);font-weight:600;line-height:1.95;letter-spacing:.018em}
+.callout strong{font-weight:800}
+
+/* data & labels — mono */
+.tag{font-family:var(--font-mono);font-weight:600;font-size:.74rem;letter-spacing:.05em}
+.timeline b{font-family:var(--font-mono);font-weight:600;letter-spacing:.09em}
+.bar-row b{font-family:var(--font-mono);font-weight:600}
+.calc input[type=number]{font-family:var(--font-mono);font-weight:600}
+.sources a{font-family:var(--font-mono);font-size:.84em;letter-spacing:-.01em}
+.menu-no{font-family:var(--font-mono);font-weight:600}
+.menu-label{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em}
+
+/* components */
+.step b{font-family:var(--font-serif);font-weight:800;font-size:1.06rem;letter-spacing:.03em}
+.row dt{font-weight:900;letter-spacing:.035em}
+.score span{font-weight:700;letter-spacing:.02em}
+.filters button{font-weight:700;letter-spacing:.045em}
+.calc label{font-weight:900;letter-spacing:.03em}
+.result b{font-family:var(--font-serif);font-weight:800;font-size:1.7rem;letter-spacing:.01em}
+summary{font-family:var(--font-serif);font-weight:700;font-size:1.05rem;letter-spacing:.025em}
+.sources li{line-height:1.8}
+footer{font-family:var(--font-serif);font-weight:600;font-size:.94rem;line-height:1.95;letter-spacing:.02em}
+
 /* --- always-available chapter menu --- */
 .chapter-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;gap:6px;width:min(680px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 16px 40px rgba(7,21,34,.28)}
 .chapter-bar button{border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;border-radius:12px;min-height:54px;padding:6px 12px}
@@ -125,6 +181,13 @@ footer div{max-width:1180px;margin:auto}
 .menu-list a.active::after{content:"現在";margin-left:auto;flex:0 0 auto;font-size:.75rem;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 9px}
 .menu-no{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-weight:600;flex:0 0 auto}
 .menu-top{display:block;text-align:center;padding:14px;margin-top:8px;border:1px solid var(--line);border-radius:12px;color:var(--teal);font-weight:700;text-decoration:none}
+#prevChapter,#nextChapter{font-weight:900;letter-spacing:.04em}
+.current-chapter{font-family:var(--font-serif);font-weight:800;font-size:1.06rem;letter-spacing:.05em}
+.menu-head strong{font-family:var(--font-serif);font-weight:800;font-size:1.45rem;letter-spacing:.1em}
+.menu-head span{line-height:1.7}
+.menu-list a{font-weight:500;letter-spacing:.025em}
+.menu-list a.active{font-weight:900}
+.menu-top{font-weight:900;letter-spacing:.07em}
 @media print{.chapter-bar,.menu-overlay{display:none!important}}
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:22px}
