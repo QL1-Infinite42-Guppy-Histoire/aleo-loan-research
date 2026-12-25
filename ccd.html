@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>CCD解剖図鑑｜Concordium</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14202b;--sub:#5b6b78;--line:#d9e2e8;--accent:#0b6e7a;--accent2:#123a5c;--warn:#9a4a00;--warnbg:#fff3e2;--goodbg:#e6f4ee;--badbg:#fdecec;--chip:#e8f2f4}
+@media(prefers-color-scheme:dark){:root{--bg:#0d141b;--card:#16212c;--ink:#e8eff4;--sub:#9db0bf;--line:#2a3a48;--accent:#3fc1cf;--accent2:#7fb3d9;--warnbg:#33240f;--warn:#ffb26b;--goodbg:#123528;--badbg:#38181a;--chip:#1c303c}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);word-break:break-all}
+header.hero{background:linear-gradient(135deg,#0a2e4a,#0b6e7a 70%,#12907a);color:#fff;padding:34px 20px 26px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.hero .wrap{padding:0}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,6vw,40px);line-height:1.3}
+.hero p{margin:6px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 12px;font-size:13px;margin:2px 4px 2px 0}
+main{padding:22px 0 120px}
+section.chapter{display:none}
+section.chapter.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.chapter.active{animation:none}html{scroll-behavior:auto}}
+h2{font-size:clamp(21px,5vw,28px);line-height:1.4;margin:0 0 6px;color:var(--accent2)}
+h3{font-size:18px;margin:26px 0 8px;border-bottom:2px solid var(--chip);padding-bottom:4px}
+.chapnum{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:20px;line-height:1.35;color:var(--accent2)}
+.stat span{font-size:13px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;word-break:break-word}
+th{background:var(--chip)}
+.callout{border-radius:12px;padding:14px 16px;margin:16px 0}
+.callout.warn{background:var(--warnbg);color:var(--warn)}
+.callout.good{background:var(--goodbg)}
+.callout.bad{background:var(--badbg)}
+.callout.info{background:var(--chip)}
+ul,ol{padding-left:1.4em}li{margin:5px 0}
+.small{font-size:13px;color:var(--sub)}
+.toc{list-style:none;padding:0;margin:14px 0}
+.toc li{margin:0}
+.toc button{width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:6px 0;font-size:16px;cursor:pointer;min-height:52px}
+.toc .n{color:var(--accent);font-weight:700;margin-right:10px}
+.toc .d{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50}
+nav.bottom button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;padding:8px 4px}
+nav.bottom button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+nav.bottom button:disabled{opacity:.35}
+#drawer{position:fixed;inset:0;z-index:60;display:none}
+#drawer.open{display:block}
+#drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#drawer .panel{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:18px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#drawer h2{font-size:20px}
+.closebtn{float:right;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:17px;min-height:48px}
+label{font-weight:700;display:block;margin:14px 0 4px}
+.progress{height:6px;background:var(--line);border-radius:99px;margin:12px 0 4px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.src{font-size:13.5px}.src li{margin:8px 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">Concordium</span><span class="badge">CCD</span><span class="badge">本人確認レイヤー</span><span class="badge">AIエージェント</span>
+<h1>CCD解剖図鑑</h1>
+<p>「誰が責任を持つのか」をチェーンの土台に組み込んだ、低キャップで企業提携が強いチェーン。技術・提携・トークノミクス・価格・リスクまで全14章。</p>
+<p class="small" style="color:#dceef2">市場データは2026年12月25日時点のスナップショット。投資助言ではありません。</p>
+</div></header>
+<main class="wrap">
+<div class="progress" aria-hidden="true"><i id="bar" style="width:7%"></i></div>
+<p class="small" id="pos"></p>
+
+<section class="chapter" data-title="表紙・結論" data-desc="3分で分かる全体像と目次">
+<p class="chapnum">第0章</p><h2>表紙・結論</h2>
+<div class="callout info"><strong>一言で言うと：</strong>Concordium（コンコーディアム）は、アカウントを開く前に本人確認を必須にした公開ブロックチェーンです。普段は匿名のまま使えますが、裁判所の命令など正規の法的手続きがある場合だけ、複数の関係者が協力して本人を特定できます。CCDはそのネイティブコインです。</div>
+<div class="grid">
+<div class="stat"><b>約$0.0015</b><span>CCD価格（2026-12-25）</span></div>
+<div class="stat"><b>約$1,930万</b><span>時価総額・約724位</span></div>
+<div class="stat"><b>128.3億 CCD</b><span>流通量／総量約148.2億</span></div>
+<div class="stat"><b>6,062</b><span>登録AIエージェント（12/21）</span></div>
+</div>
+<h3>結論を先に</h3>
+<ul>
+<li><strong>強みは本物です。</strong>本人確認をプロトコル（土台のルール）に組み込んだ設計は他チェーンにほぼ無く、2026年はAIエージェントの「責任者証明」としてXDC AIの専用本人確認レイヤーに採用され、MastercardのCrypto Partner Programやx402 Foundationにも入りました。</li>
+<li><strong>ただしトークン需要はまだ証明途中です。</strong>取引手数料はユーロ建てで安く固定され、利用が増えてもCCDの買い圧に直結しにくい構造です。しかも手数料の大部分が財団関係と見られる口座から払われている、という第三者分析もあります。</li>
+<li><strong>供給圧が重いです。</strong>年4%の新規発行、財団が約41億CCDを保有して運営費を主にCCD売却でまかなっているとされる点、24時間出来高が数万ドルしかない薄い流動性。この3つが価格を押し下げてきました。最高値$0.1494から約99%下落し、2026年12月23日に史上最安値圏（約$0.00144）を付けています。</li>
+<li><strong>見るべき勝負所は2027年です。</strong>MiCA対応ユーロステーブルコインEURQ、支出制限を土台で効かせるProtocol-Level Locks、他チェーンがXDC方式をまねるかどうか。提携発表ではなく「外部の利用者が払う手数料」が増えるかで判断すべき銘柄です。</li>
+</ul>
+<div class="callout warn"><strong>注意：</strong>時価総額約1,930万ドルは「小さいから伸びしろがある」と同時に「少しの売りで大きく下がる」という意味でもあります。出来高が薄いので、買うときも売るときも価格が滑りやすい点は必ず頭に入れてください。</div>
+<h3>目次（タップでその章だけ表示）</h3>
+<ol class="toc" id="tocMain"></ol>
+</section>
+
+<section class="chapter" data-title="概要・数字" data-desc="何のチェーンか、主要数値の一覧">
+<p class="chapnum">第1章</p><h2>概要・数字</h2>
+<p>Concordiumは2018年に設立され、2021年6月9日にメインネットが稼働した、公開・許可不要（誰でもバリデータや開発に参加できる）のレイヤー1ブロックチェーンです。普通のチェーンとの最大の違いは、アカウント作成の前提として、認可された本人確認事業者（Identity Provider）による確認が必須なことです。</p>
+<p>2026年の公式の言い方では「AIエージェント経済のためのインフラ」です。人間だけでなく、企業、そしてAIエージェントのアカウントも、すべて確認済みの実在の人・企業にひも付きます。合言葉は <strong>Verified Humans. Verified Agents. One Protocol.</strong>（確認済みの人間、確認済みのエージェント、一つのプロトコル）です。</p>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>名称／ティッカー</td><td>Concordium／CCD</td></tr>
+<tr><td>設立／メインネット</td><td>2018年／2021年6月9日</td></tr>
+<tr><td>創業者</td><td>Lars Seier Christensen（Saxo Bank共同創業者・元CEO）</td></tr>
+<tr><td>方式</td><td>プルーフ・オブ・ステーク（ConcordiumBFT、数秒で確定）</td></tr>
+<tr><td>価格（2026-12-25）</td><td>約$0.00150〜0.00151</td></tr>
+<tr><td>時価総額</td><td>約$1,930万（約724位）</td></tr>
+<tr><td>FDV（総量換算）</td><td>約$2,230万</td></tr>
+<tr><td>流通量／総量</td><td>約128.3億／約148.2億CCD（流通比率約87%）</td></tr>
+<tr><td>上限供給</td><td>なし（年4%で新規発行）</td></tr>
+<tr><td>24時間出来高</td><td>約$2.3万〜4.9万（非常に薄い）</td></tr>
+<tr><td>史上最高値</td><td>$0.1494（2022年2月10日）</td></tr>
+<tr><td>史上最安値</td><td>約$0.00144（2026年12月23日）</td></tr>
+<tr><td>手数料</td><td>ユーロ建て固定。基本送金は約€0.01</td></tr>
+<tr><td>バリデータ最低ステーク</td><td>50万CCD（現在価格で約$750）</td></tr>
+</table>
+<p class="small">価格・供給量はCoinGecko系集計に基づく2026年12月25日時点の値。集計元で多少ずれます。</p>
+<h3>CCDの役割は3つ</h3>
+<ol>
+<li><strong>手数料の支払い</strong>：送金、スマートコントラクト実行、本人確認の記録など、すべての取引手数料はCCDで精算されます（金額はユーロ建てで決まります）。</li>
+<li><strong>ステーキング</strong>：バリデータや委任者がCCDを預けてチェーンを守り、報酬を受け取ります。</li>
+<li><strong>ガバナンス</strong>：CCD保有者が投票に参加する仕組みが段階的に整備されてきました。</li>
+</ol>
+</section>
+
+<section class="chapter" data-title="歴史・創業者" data-desc="Saxo Bank創業者と学術陣、2021年から2026年まで">
+<p class="chapnum">第2章</p><h2>歴史・創業者</h2>
+<p>創業者は<strong>Lars Seier Christensen</strong>。デンマークのオンライン投資銀行Saxo Bankを共同創業し、約20年経営した人物です。金融業界の人間らしく、出発点の考えは「相手が誰か分からない取引は、規制当局にもまともな企業にも受け入れられない」というものでした。2018年当時、匿名ウォレット全盛の暗号資産市場では、かなり逆張りの発想でした。</p>
+<p>技術面は学術寄りです。オーフス大学のConcordium Blockchain Research CenterやETHチューリッヒの暗号学者（Ivan Damgård、Ueli Maurerら）が関わり、本人確認とコンセンサスの設計は査読付き論文として発表されてきました。運営主体はスイスの非営利財団（Concordium Foundation）です。</p>
+<table>
+<tr><th>時期</th><th>出来事</th></tr>
+<tr><td>2018年</td><td>Lars Seier ChristensenがConcordiumを設立</td></tr>
+<tr><td>2020年</td><td>テストネット。ゼロ知識証明による本人確認が既に組み込まれていた</td></tr>
+<tr><td>2021年6月9日</td><td>メインネット稼働。ジェネシスで100億CCD発行</td></tr>
+<tr><td>2021〜2022年</td><td>中国の自動車大手Geelyとの関係、無錫での合弁事業など企業寄りの展開</td></tr>
+<tr><td>2022年2月</td><td>CCDが史上最高値$0.1494</td></tr>
+<tr><td>2023年11月</td><td>新規発行率を年10%→8%へ引き下げ</td></tr>
+<tr><td>2024年11月15日</td><td>新規発行率を年8%→4%へ引き下げ。基本送金手数料を€0.01に戻す</td></tr>
+<tr><td>2025年9月23日</td><td>Protocol 9：プロトコルレベルトークン（PLT）導入</td></tr>
+<tr><td>2025年</td><td>「確認済み決済」の年。ステーブルコイン、年齢確認（Snappy等）</td></tr>
+<tr><td>2026年3月10日</td><td>Protocol 10：スポンサー付き取引（他人が手数料を肩代わり）</td></tr>
+<tr><td>2026年5月28日</td><td>Agent Registry（AIエージェント登録簿）とVerifiedバッジ開始</td></tr>
+<tr><td>2026年9〜10月</td><td>x402 Foundation加盟、Mastercard Crypto Partner Program参加、XDC AIの専用本人確認レイヤーに採用</td></tr>
+<tr><td>2026年12月</td><td>登録エージェント6,062体、6プラットフォームが登録簿を参照。価格は史上最安値圏</td></tr>
+</table>
+<div class="callout info">公式の物語は「2021年：確認済みの人間 → 2025年：確認済みの決済 → 2026年：確認済みのエージェント → 2027年：信頼できるエージェント商取引」という段階論です。設計が時代に追いつかれる形で、AIエージェントという新しい需要に当たった、というのが現在の立ち位置です。</div>
+</section>
+
+<section class="chapter" data-title="本人確認の仕組み" data-desc="匿名のまま使えて、法的手続きでのみ特定できる設計">
+<p class="chapnum">第3章</p><h2>本人確認の仕組み</h2>
+<p>ここがConcordiumの心臓部です。仕組みを順に追います。</p>
+<ol>
+<li><strong>確認はチェーンの外で行われます。</strong>利用者は認可された本人確認事業者に身分証などを提示します。個人情報は事業者と利用者のウォレットに残り、チェーンには書き込まれません。</li>
+<li><strong>チェーンに載るのは証明だけです。</strong>ウォレットはゼロ知識証明（中身を見せずに「条件を満たす」ことだけを証明する暗号技術）を使って、「確認済みの実在の人物である」「18歳以上である」「この国に住んでいる」といった属性だけを示せます。名前や生年月日は公開されません。</li>
+<li><strong>事業者は利用者の取引を追えません。</strong>本人確認事業者は「この人が確認済みである」ことは知っていますが、その人がどのアカウントを開き、何を取引しているかは分からない設計です。Concordium側も個人情報を保持しません。</li>
+<li><strong>特定は複数者の協力と法的手続きが必要です。</strong>裁判所の命令などがある場合、Privacy Guardians（匿名性解除者）がそれぞれ持つ鍵の断片を組み合わせて初めて、本人確認事業者の記録とアカウントを結び付けられます。財団も事業者も、単独では誰かを暴けません。</li>
+</ol>
+<h3>何ができて、何ができないか</h3>
+<table>
+<tr><th>観点</th><th>Concordium</th></tr>
+<tr><td>普段の取引</td><td>アドレスは仮名。個人情報は公開されない</td></tr>
+<tr><td>年齢・居住地などの証明</td><td>ゼロ知識証明で属性だけ開示可能（年齢確認など）</td></tr>
+<tr><td>本人の特定</td><td>法的手続き＋複数ガーディアンの協力でのみ可能</td></tr>
+<tr><td>取引の検閲</td><td>本人確認事業者は取引を承認・拒否する権限を持たない（確認は入口だけ）</td></tr>
+<tr><td>完全な匿名性</td><td>ない。Monero型の匿名コインとは正反対の設計</td></tr>
+</table>
+<div class="callout warn"><strong>弱点もここにあります。</strong>本人確認事業者とガーディアンはチェーンの外の実在組織です。その誠実さはコード監査では保証できません。「分散化されたチェーン」の中に、意図的に置かれた信頼の接点がある。これを規制対応の強みと見るか、分散性の妥協と見るかが評価の分かれ目です。</div>
+<p>企業向けには、法人識別子（LEI）からオンチェーンの企業IDを作るGlobal FinRegの仕組みも2026年に始まり、個人だけでなく会社も「責任者」として登録できるようになりました。</p>
+</section>
+
+<section class="chapter" data-title="技術・コンセンサス" data-desc="ConcordiumBFT、PLT、スポンサー付き取引、Locks">
+<p class="chapnum">第4章</p><h2>技術・コンセンサス</h2>
+<h3>コンセンサスと確定</h3>
+<p>プルーフ・オブ・ステーク方式で、現在のコンセンサスはConcordiumBFTです。取引は数秒（公式表現で2〜4秒程度）で最終確定し、確定した取引は巻き戻りません。バリデータはCCDのステーク量に応じてブロック生成の抽選確率が決まります。</p>
+<h3>スマートコントラクト</h3>
+<p>Rustで書いてWebAssemblyで動かす方式です。ただしConcordiumの方向性は、重要な機能をコントラクトではなく<strong>プロトコル自体</strong>に持たせることです。理由は単純で、土台に入っていればコントラクトのバグで資金が抜かれる事故の類型を減らせるからです。</p>
+<h3>プロトコルレベルトークン（PLT）</h3>
+<p>2025年9月のProtocol 9で導入されました。CCD以外のトークン（主にステーブルコイン）を、スマートコントラクトではなくチェーンの土台で発行・送金できます。手数料が安く、発行者による凍結などの管理機能も標準で持てます。規制対応ステーブルコイン向けの設計です。</p>
+<h3>スポンサー付き取引</h3>
+<p>2026年3月のProtocol 10で導入。利用者本人ではなく、サービス提供者などのスポンサーが手数料を肩代わりできます。利用者はCCDを持たなくても使えますが、<strong>手数料の精算自体はCCDで行われます</strong>。「CCDを持たせないUX」と「CCDで精算される手数料需要」を両立させる仕組みです。</p>
+<h3>Protocol-Level Locks（予定）</h3>
+<p>資金をプロトコルが預かり、「仕事が完了したら支払う」「この相手にしか払えない」「上限はここまで」といった支出条件を土台で強制する機能です。AIエージェントに財布を持たせる際の暴走・盗難対策として位置付けられています。CertiKのセキュリティレビューを経て、2026年12月に公開テストネット、2027年1月（27日目標）にメインネット予定と案内されています。2026年の年次レビューでは「2026年予定だったが未稼働、近日中」と正直に遅れも記されています。</p>
+<h3>エージェント向け標準</h3>
+<ul>
+<li><strong>CIS-8004</strong>：エージェント登録の標準。Ethereum系のERC-8004と互換性を持たせ、他チェーンのエージェントも参照できる形にしています。</li>
+<li><strong>CIS-8（External Key Registry）</strong>：Ethereum、Solana、Cosmosなどの外部チェーンの鍵とConcordiumアカウントを結び付け、他チェーン上での行為も責任者にたどれるようにします。</li>
+<li><strong>Agent Kit</strong>：2026年11月にnpmで公開。エージェントが署名鍵を使えるが読み取れない、という鍵管理の部品です。</li>
+</ul>
+</section>
+
+<section class="chapter" data-title="CCDトークノミクス" data-desc="100億ジェネシス、年4%発行、配分と財団保有">
+<p class="chapnum">第5章</p><h2>CCDトークノミクス</h2>
+<h3>発行の仕組み</h3>
+<ul>
+<li>ジェネシス（2021年）で<strong>100億CCD</strong>を発行。以後の増加は毎日の新規発行（ミント）のみです。</li>
+<li>発行率は年10%→8%（2023年）→<strong>4%（2024年11月〜）</strong>と下げられてきました。長期目標は2%ですが、自動で下がる約束ではなく、取引量の増加と引き換えに下げる方針です。</li>
+<li>新規発行分と取引手数料は、<strong>90%がバリデータ／委任者、10%が財団</strong>に分配されます。</li>
+<li>CCDを燃やす（バーン）仕組みは実質ありません。利用が少ない間は供給が増え続けます。</li>
+</ul>
+<h3>ジェネシス配分（2021年時点）</h3>
+<table>
+<tr><th>配分先</th><th>量</th><th>備考</th></tr>
+<tr><td>財団の中核保有等</td><td>約35.5億CCD</td><td>最大の塊。コミュニティ・開発基金、テストネット報酬、マーケットメイク資金を含む</td></tr>
+<tr><td>シード購入者</td><td>25億CCD</td><td>初期投資家</td></tr>
+<tr><td>プライベートセール</td><td>約19.5億CCD</td><td></td></tr>
+<tr><td>戦略パートナー</td><td>10億CCD</td><td></td></tr>
+<tr><td>チーム</td><td>10億CCD</td><td>一部は2024年まで繰り延べられたと透明性レポートに記載</td></tr>
+</table>
+<p>初期投資家やチーム分のロック解除は2023〜2024年でほぼ終わったとされ、現在は「日付の決まった大型アンロック」よりも、<strong>毎日の新規発行そのものが供給圧</strong>です。直近1年で約10.4億CCD（約8.9%）増えたという集計もあります。これは発行率4%に加え、流通量の数え方の差も含む数字なので、幅を持って見てください。</p>
+<div class="callout bad"><strong>財団保有が最大の論点です。</strong>第三者分析では、財団は2026年5月31日時点で約41億CCD（総量の約3割弱）を未ロックで保有し、運営費を主にCCDの売却でまかなっているとされます。時価総額約1,930万ドルに対して、財団保有分は時価で約600万ドル超。つまり「売れる在庫」が市場の何倍も存在する状態で、これが価格の天井を低く抑える構造要因です。</div>
+<h3>手数料の決まり方</h3>
+<p>手数料はユーロ建てで固定されます。基本送金は約€0.01。実際には「消費エネルギー × ユーロ単価」を、その時点のCCD／ユーロ換算レート（オラクルが投稿する中央値）でCCDに換算して請求します。企業にとってはコストが読める反面、<strong>CCD価格が上がっても手数料のユーロ額は変わらない</strong>ため、利用増＝CCD買い圧、とは単純にいきません。需要は「手数料精算のために誰かがCCDを用意する」分だけ発生します。</p>
+</section>
+
+<section class="chapter" data-title="ステーキング" data-desc="バリデータ50万CCD、委任、報酬の実態">
+<p class="chapnum">第6章</p><h2>ステーキング</h2>
+<p>CCDを預けてチェーンの安全を支え、報酬を受け取る仕組みです。預けたCCDの所有権は移りません。</p>
+<table>
+<tr><th>方法</th><th>条件</th><th>内容</th></tr>
+<tr><td>バリデータ</td><td>最低50万CCD（約$750）</td><td>自分でノードを運用。プールを開いて委任を受け付けられる</td></tr>
+<tr><td>プール委任</td><td>少額から可</td><td>特定バリデータのプールに預ける。報酬はステーク比例で、バリデータ手数料を差し引いて分配</td></tr>
+<tr><td>パッシブ委任</td><td>少額から可</td><td>相手を選ばず自動配分。コミッションは固定25%</td></tr>
+</table>
+<ul>
+<li>集中を防ぐため、1プールの上限は全ステークの5%、委任分はバリデータ自己ステークの最大6倍まで、という制限があります。</li>
+<li>ステークを減らす／やめる場合は、次の支払日に無効化され、その後<strong>7日間ロック</strong>されてから引き出せます。プール間の移動やパッシブ委任への切り替えはクールダウンなしで次の支払日に反映されます。</li>
+<li>報酬は自動で再ステーク（複利）する設定ができます。</li>
+</ul>
+<h3>利回りの考え方</h3>
+<p>報酬の原資は「年4%の新規発行の90%」＋手数料です。ステーク比率が高いほど1人当たりの利回りは下がります。供給の約70%がステークされている局面では、発行分だけの単純計算で利回りは年5%前後になります。ただしこれは<strong>CCD建て</strong>の利回りです。発行で供給が増える分、ステークしていない保有者は薄まります。2026年は価格が年初来で約85%下落したと集計されており、ステーキング利回りでは到底埋まらない年でした。</p>
+<div class="callout info">投資として見るなら、ステーキングは「持つ理由」ではなく「持つ間の薄まりを防ぐ手段」と捉えるのが正確です。発行率4%の世界では、ステークしない保有は毎年約4%ずつ相対的に目減りします。</div>
+</section>
+
+<section class="chapter" data-title="価格史・計算機" data-desc="最高値から99%下落、倍率計算機つき">
+<p class="chapnum">第7章</p><h2>価格史・計算機</h2>
+<table>
+<tr><th>時期</th><th>価格の目安</th><th>出来事</th></tr>
+<tr><td>2022年2月10日</td><td>$0.1494</td><td>史上最高値</td></tr>
+<tr><td>2025年11月9〜10日</td><td>約$0.035〜0.037</td><td>直近の大きな戻り。この水準からでも現在は約96%下</td></tr>
+<tr><td>2026年11月4日</td><td>約$0.00235</td><td>当時の史上最安値（Kraken）</td></tr>
+<tr><td>2026年12月23日</td><td>約$0.00144</td><td>史上最安値更新</td></tr>
+<tr><td>2026年12月25日</td><td>約$0.0015</td><td>時価総額約$1,930万、24時間出来高数万ドル</td></tr>
+</table>
+<p>2026年の四半期リターンはQ1約-52%、Q2約-21%、Q3約-4%と集計されており、提携発表が相次いだ秋以降も価格は戻っていません。「提携は強いのに価格が下がり続ける」ことが、この銘柄の現在の姿そのものです。理由は第5章の供給圧と、第12章で扱う手数料の実態にあります。</p>
+<h3>倍率・時価総額計算機</h3>
+<div class="card">
+<label for="inv">投資額（米ドル）</label>
+<input type="number" id="inv" value="1000" min="0">
+<label for="tgt">目標価格（米ドル／CCD）</label>
+<input type="number" id="tgt" value="0.015" min="0" step="0.001">
+<p id="calcOut" style="margin:14px 0 0"></p>
+<p class="small">現在価格$0.0015、流通量128.3億CCDで計算。手数料・スリッページ・将来の発行増は含みません。</p>
+</div>
+<h3>目安の対応表</h3>
+<table>
+<tr><th>倍率</th><th>価格</th><th>時価総額（流通ベース）</th><th>位置付け</th></tr>
+<tr><td>現在</td><td>$0.0015</td><td>約$1,930万</td><td>約724位のマイクロキャップ</td></tr>
+<tr><td>10倍</td><td>$0.015</td><td>約$1.93億</td><td>中堅L1の下位クラス</td></tr>
+<tr><td>約23倍</td><td>$0.035</td><td>約$4.5億</td><td>2025年11月の水準への回帰</td></tr>
+<tr><td>100倍</td><td>$0.15</td><td>約$19.3億</td><td>史上最高値圏。大型L1の末席クラス</td></tr>
+</table>
+<p>100倍でも時価総額は約19億ドルで、暗号資産全体では決して非現実的な数字ではありません。問題は「その時価総額を正当化する手数料収入や需要が、発行と財団売却を上回って生まれるか」です。数字の小ささ自体は根拠になりません。</p>
+</section>
+
+<section class="chapter" data-title="AIエージェント戦略" data-desc="Agent Registry、Verifiedバッジ、2026年の実績">
+<p class="chapnum">第8章</p><h2>AIエージェント戦略</h2>
+<p>2026年、Concordiumは軸足を「AIエージェントの本人確認」へ大きく寄せました。背景は単純です。AIエージェントが買い物や支払いをする時代になると、銀行・加盟店・規制当局が必ず「このエージェントの後ろにいる責任者は誰か」を聞きます。Concordiumは2021年からその答えを土台に持っていた、という主張です。</p>
+<h3>Agent Registry（エージェント登録簿）</h3>
+<ul>
+<li>2026年5月28日開始。エージェントはCIS-8004標準のNFTとして登録され、確認済みの所有者（人または企業）にひも付きます。</li>
+<li>所有者は一度だけ本人確認を行い、書類はチェーンに載りません。エージェントには<strong>Verified by Concordium</strong>バッジが付き、誰でも所有者と有効状態を確認できます。</li>
+<li>2026年7月に1,131体、10月28日に5,040体、12月21日に<strong>6,062体</strong>。参照するプラットフォームは2→6に増えました。</li>
+<li>エージェント関連取引は10月時点で73.8万件超、エージェント間で動くCCDは3倍超に増えたと公式は発表しています（ただし第12章の注意書きを参照）。</li>
+</ul>
+<h3>他チェーンへ出ていく戦略</h3>
+<p>重要なのは、Concordiumが「全員Concordiumチェーンに来い」と言っていないことです。バッジはEthereumやSolana上のエージェントにも付き、ERC-8004エージェントの探索サイト8004scanでは200超のチェーンにわたって表示されます。公式の言い方では「チェーン戦争に勝つ必要はない。全チェーンのエージェントを確認する側になりたい」です。</p>
+<div class="callout info"><strong>事業モデル：</strong>確認のたびにConcordiumアカウントが開かれ、提携先と収益を分け合います。つまり本人確認そのものが商品で、CCDはその記録と手数料精算に使われます。提携先が「信頼を買う」形になったことが、2026年の質的な変化です。</div>
+<p>開発者向けには、Encode Clubと組んだTrusted Agentsハッカソン（2026年11〜12月、応募224件）と、利用実績に応じて支払う7,500万CCDの助成プログラムが用意されています。7,500万CCDは現在価格で約11万ドル規模で、金額としては大きくありません。「ばらまき」ではなく「使われたら払う」設計である点は評価できますが、規模の小ささはそのまま開発者誘引力の弱さでもあります。</p>
+</section>
+
+<section class="chapter" data-title="提携" data-desc="XDC、Mastercard、x402、Bitcoin.com、Ledgerほか">
+<p class="chapnum">第9章</p><h2>提携</h2>
+<p>「低キャップで企業とガッチリ提携しているか」という問いに、Concordiumはかなり正面から当てはまります。ただし提携の種類（採用／参加／掲載）を分けて見る必要があります。</p>
+<table>
+<tr><th>相手</th><th>時期</th><th>内容</th><th>強さ</th></tr>
+<tr><td>XDC Network（XDC AI）</td><td>2026年10月15日</td><td>AIエージェント決済マーケットプレイスXDC AIの<strong>専用</strong>本人確認レイヤーに採用。確認ごとにアカウント開設＋収益分配</td><td>最強。実採用＋収益モデル</td></tr>
+<tr><td>Mastercard</td><td>2026年10月6日</td><td>Crypto Partner Programに参加（100社超の枠組み）</td><td>中。参加であり、個別の採用・約束ではないと公式も明記</td></tr>
+<tr><td>x402 Foundation</td><td>2026年9月23日</td><td>エージェント決済の共通規格x402の財団に加盟。公式リポジトリにConcordium対応が取り込まれた</td><td>中〜強。規格の席を取った意味は大きい</td></tr>
+<tr><td>8004scan</td><td>2026年</td><td>200超チェーンのエージェント表示にVerifiedバッジが出る</td><td>中。露出と標準化</td></tr>
+<tr><td>AITECH（Agent Forge）</td><td>2026年9月〜</td><td>ホストする全エージェントに確認済み所有者を付ける</td><td>中。実利用</td></tr>
+<tr><td>Global FinReg</td><td>2026年</td><td>企業のLEIを数分でオンチェーンID化</td><td>中。法人対応の入口</td></tr>
+<tr><td>Bitcoin.com Wallet</td><td>2026年</td><td>8,000万超ウォレットのアプリ内にCCDと本人確認を搭載</td><td>中。配布力</td></tr>
+<tr><td>Ledger／Coin98／Uphold</td><td>2026年</td><td>ハードウェアウォレット対応、ステーブルコイン対応、上場</td><td>弱〜中。入手経路の整備</td></tr>
+<tr><td>Snappy</td><td>2026年3月</td><td>Concordium IDによる年齢確認が実稼働</td><td>中。Web2実需の例</td></tr>
+<tr><td>Quantoz</td><td>2026年12月目標</td><td>MiCA対応ユーロEURQをPLTとして発行（第10章）</td><td>強くなり得る。稼働と流通量次第</td></tr>
+</table>
+<div class="callout warn"><strong>読み方：</strong>Mastercardのプログラム参加は「MastercardがConcordiumを採用した」ではありません。公式自身が「予定も約束もない」と書いています。一方、XDC AIの専用レイヤー採用と収益分配は実務の契約です。提携の見出しではなく、この区別で評価してください。</div>
+<p>公式は「XDC方式に続く他チェーンと高度な協議中」としています。これが2件目、3件目と増えるかどうかが、2027年の最重要指標の一つです。</p>
+</section>
+
+<section class="chapter" data-title="ステーブルコイン・PLT" data-desc="EURQ、StablR、規制対応マネーの現状">
+<p class="chapnum">第10章</p><h2>ステーブルコイン・PLT</h2>
+<p>Concordiumの決済戦略は「規制対応マネーから入る」ことです。匿名のステーブルコイン送金ではなく、発行者がはっきりした、MiCA（EUの暗号資産規制）対応のユーロを、確認済みアカウント同士で動かす世界を狙っています。</p>
+<h3>現状（正直な数字）</h3>
+<ul>
+<li>PLTとして作られたトークンは13件、そのうち残高があるのは4件だけという第三者集計があります（2026年11月時点）。</li>
+<li>実物はStablR発行のEURR約€32万、USDR約$27万程度。まだ小さいです。</li>
+<li>一方で「5通貨10種のステーブルコインがメインネットで稼働」という紹介記事もあり、数え方で幅があります。いずれにせよ流通量は小規模です。</li>
+</ul>
+<h3>EURQ（Quantoz）</h3>
+<ul>
+<li>発行者はオランダ中央銀行の監督下にある電子マネー機関Quantoz Payments。MiCA対応のユーロ建てトークンです。</li>
+<li>EURQ自体は2024年11月に開始し、Ethereum、Polygon、Algorand、Stellar、XRP Ledgerなど6チェーンで発行済み。Concordiumは7番目で、2026年10月にテストネット、<strong>2026年12月にメインネット目標</strong>と案内されてきました。</li>
+<li>EURQ全体の流通量は2026年10月時点で約€429万、準備率は100.47%（現金35%＋国債65%）と開示されています。保有者への利息支払いはありません。</li>
+</ul>
+<div class="callout info">EURQ＋Locks（支出制限）がそろうと、「確認済みエージェントが、規制対応ユーロを、上限付きで安全に払う」という公式の完成形に近づきます。ただしEURQ自体の流通量がまだ数百万ユーロ規模なので、Concordium上に大きな決済量が来るかは別問題です。稼働後のConcordium上EURQ残高を必ず確認してください。</div>
+<p>その他、Lightning上のUSDT（Utexo）は2027年第1四半期へ延期と案内されています。大きなステーブルコイン流入と決済ユースケースは、公式自身が「現実的には2027年」と言っています。</p>
+</section>
+
+<section class="chapter" data-title="競合比較" data-desc="Aleo、World、Oasisとの違い">
+<p class="chapnum">第11章</p><h2>競合比較</h2>
+<table>
+<tr><th>項目</th><th>Concordium (CCD)</th><th>Aleo</th><th>World (WLD)</th><th>Oasis (ROSE)</th></tr>
+<tr><td>解く問題</td><td>誰が責任を持つか</td><td>取引内容を隠したまま正しさを証明</td><td>唯一の人間であること</td><td>データのプライバシーとAI</td></tr>
+<tr><td>本人確認</td><td>プロトコル必須。法的手続きで特定可能</td><td>選択的開示。特定は前提でない</td><td>Orbで虹彩確認。名前は知らない</td><td>アプリ層で対応</td></tr>
+<tr><td>企業寄り度</td><td>非常に高い（規制・金融出身）</td><td>高い（決済・給与など）</td><td>消費者寄り</td><td>中</td></tr>
+<tr><td>AIエージェント</td><td>責任者証明を全面に展開</td><td>プライベート決済側</td><td>人間証明でボット排除</td><td>機密コンピューティング</td></tr>
+<tr><td>時価総額の規模感</td><td>約$1,930万</td><td>低キャップ帯</td><td>はるかに大きい</td><td>低〜中キャップ帯</td></tr>
+</table>
+<p>Worldとの違いは公式も強調しています。Worldは「実在の人間か？」に答え、Concordiumは「このアカウント／エージェントの行為に誰が責任を持つか？」に答えます。チケットの1人1枚制限ならWorld、金融取引の責任者特定ならConcordium、という棲み分けです。</p>
+<p>Aleoとの違いは、隠す対象です。Aleoは取引の中身を隠し、必要な相手にだけ開示します。Concordiumは取引自体は公開台帳に載り、隠れるのは個人情報の方です。「金額を競合に見せたくない企業決済」ならAleo、「相手が確認済みで責任を追える決済」ならConcordiumが合います。</p>
+<div class="callout info">Concordiumの独自性は「本人確認が土台にある」一点に尽きます。逆に言えば、本人確認が要らない用途では、速さ・流動性・開発者数で大手L1に勝てません。勝ち筋は、本人確認が必須になる規制・決済・エージェント領域に限られます。</div>
+</section>
+
+<section class="chapter" data-title="リスク・弱点" data-desc="財団売却、手数料の実態、流動性、集中">
+<p class="chapnum">第12章</p><h2>リスク・弱点</h2>
+<h3>1. 手数料の「中身」問題</h3>
+<p>2026年秋、取引件数は約10倍に増えたと報じられました。しかし第三者のオンチェーン分析では、2026年11月10日までの30支払日で発生した手数料約525万CCDのうち、<strong>最大89.3%を、同一の資金源にたどれる9アカウントが払っていた</strong>と指摘されています。つまり活況の大部分は、外部の利用者ではなく発行側関係の支出で作られている可能性が高い、ということです。その他全員分からステーカーに入る手数料は年約$19,777相当以上と見積もられています。</p>
+<div class="callout bad">これは「詐欺」という話ではありません。初期の利用促進として自前で取引を回すこと自体は珍しくありません。問題は、<strong>その数字を需要の証明として読んではいけない</strong>ことです。見るべきは外部由来の手数料が単独で伸びるかどうかです。</div>
+<h3>2. 発行と財団売却</h3>
+<ul>
+<li>年4%の新規発行は、手数料収入を大きく上回っています（直近1年の新規発行約5.67億CCDは手数料の約9倍、という分析）。</li>
+<li>財団保有は約41億CCD（2026年5月時点、未ロック）。運営費を主にCCD売却でまかなう構造では、価格が上がるほど売り圧も増えます。</li>
+<li>バーン機構がないため、供給は増える一方です。発行率2%への引き下げは目標であって約束ではありません。</li>
+</ul>
+<h3>3. 流動性の薄さ</h3>
+<p>24時間出来高は数万ドル。主な取引はKrakenなど限られた取引所で、DEX出来高はほぼゼロと集計されています。まとまった金額を売買すると価格が大きく動きます。大きな取引所への上場が進まない限り、機関投資家の入口も限られます。</p>
+<h3>4. 本人確認という摩擦</h3>
+<p>アカウント作成に本人確認が要ることは、規制対応の強みであると同時に、暗号資産利用者の大半が嫌う摩擦です。スポンサー付き取引でCCD保有の摩擦は下げられましたが、本人確認そのものの摩擦は設計上残ります。国や地域によっては確認事業者が対応していない場合もあります。</p>
+<h3>5. 集中とガバナンス</h3>
+<p>財団が最大保有者であり、PLTの新規作成もチェーンガバナンス操作で行われます。分散化は段階的に進める方針ですが、現時点では「財団主導のチェーン」と見るのが実態に近いです。ガーディアンと本人確認事業者への信頼も含め、分散性重視の投資家には向きません。</p>
+<h3>6. 規制・競争リスク</h3>
+<ul>
+<li>本人確認や年齢確認の規制は国ごとに動きが速く、方式が採用される保証はありません。</li>
+<li>AIエージェントの本人確認は、Google、OpenAI＋Stripe、Visa、Mastercard自身など巨大企業も参入する領域です。規格競争で負ければ、技術が良くても使われません。</li>
+<li>CCD自体について、公式は「プラットフォーム利用のためのもので、投資目的の提供ではない」という立場を示しています。</li>
+</ul>
+</section>
+
+<section class="chapter" data-title="強気・弱気・結論" data-desc="見るべき指標チェックリスト">
+<p class="chapnum">第13章</p><h2>強気・弱気・結論</h2>
+<div class="grid">
+<div class="card" style="margin:0"><h3 style="margin-top:0">強気材料</h3><ul>
+<li>本人確認を土台に持つ唯一級の設計。AIエージェント時代に需要が後から来た</li>
+<li>XDC AIの専用レイヤー採用＋収益分配という実契約</li>
+<li>x402規格の席、Mastercardプログラム参加</li>
+<li>EURQ（MiCAユーロ）とLocksで決済の完成形が2027年にそろう</li>
+<li>時価総額約$1,930万と極端に小さい。採用が2〜3件増えるだけで評価が変わり得る</li>
+<li>発行率を10%→4%へ下げてきた実績</li>
+</ul></div>
+<div class="card" style="margin:0"><h3 style="margin-top:0">弱気材料</h3><ul>
+<li>手数料の大部分が自前支出と見られる。外部需要は未証明</li>
+<li>年4%発行＋財団の大量保有と売却。供給圧が常時かかる</li>
+<li>出来高数万ドルの薄い流動性。売買で滑る</li>
+<li>手数料がユーロ固定で、利用増がCCD買い圧に直結しない</li>
+<li>本人確認の摩擦。暗号資産の大衆層とは相性が悪い</li>
+<li>巨大企業の規格競争に巻き込まれる領域</li>
+</ul></div>
+</div>
+<h3>見るべき指標チェックリスト</h3>
+<ol>
+<li><strong>外部由来の手数料</strong>：財団関係と見られる口座を除いた手数料が、四半期ごとに伸びているか。</li>
+<li><strong>XDC方式の2件目</strong>：他チェーンが専用本人確認レイヤーとして採用するか。</li>
+<li><strong>EURQのConcordium上残高</strong>：稼働後に実際にいくら載り、動いているか。</li>
+<li><strong>Locksのメインネット稼働</strong>：2027年1月目標が守られるか、遅れるか。</li>
+<li><strong>登録エージェントと参照プラットフォーム数</strong>：6,062体・6件から、外部由来で増えるか。</li>
+<li><strong>財団保有量の推移</strong>：売却ペースが加速していないか。透明性レポートの更新。</li>
+<li><strong>出来高と上場</strong>：24時間出来高が数十万ドル規模に育つか。</li>
+<li><strong>発行率</strong>：4%→2%への引き下げが正式に決まるか。</li>
+</ol>
+<div class="callout info"><strong>総合判断：</strong>CCDは「提携の質は本物、トークン需要は未証明、供給圧は重い」という、Aleoとよく似た型の銘柄です。違うのは、本人確認という一点突破で、AIエージェントという新しい需要に真正面から当たっていることです。買う理由があるとすれば「2027年に外部需要が数字で出る」ことへの先回りであり、提携発表の見出しではありません。逆に、外部手数料が伸びないまま財団売却と発行が続けば、時価総額の小ささは救いになりません。</div>
+<p>ポジションを持つ場合は、流動性の薄さを前提に、売りたいときに売れる金額に抑えること。ステーキングで薄まりを防ぐこと。そして上の指標を四半期ごとに見直し、外部需要が出なければ前提が崩れたと判断すること。この3点が最低条件です。</p>
+<h3>出典</h3>
+<ul class="src">
+<li><a href="https://www.concordium.com/article/concordium-2026-year-in-review" target="_blank" rel="noopener">Concordium 2026 Year in Review（公式）</a></li>
+<li><a href="https://www.concordium.com/article/concordium-town-hall-6-recap" target="_blank" rel="noopener">Concordium Town Hall #6 Recap（公式）</a></li>
+<li><a href="https://docs.concordium.com/en/mainnet/learn/tokenomics.html" target="_blank" rel="noopener">Concordium tokenomics（公式ドキュメント）</a></li>
+<li><a href="https://docs.concordium.com/en/mainnet/learn/concordium-protocol.html" target="_blank" rel="noopener">What is the Concordium Protocol（公式ドキュメント）</a></li>
+<li><a href="https://proposals.concordium.com/updates/P9.html" target="_blank" rel="noopener">Protocol Update 9 - Protocol-Level Tokens（公式）</a></li>
+<li><a href="https://asymmetricjump.substack.com/p/the-verified-identity-blockchain" target="_blank" rel="noopener">The Verified-Identity Blockchain Got 10x Busier. Why?（第三者分析）</a></li>
+<li><a href="https://www.crypheat.com/c/concordium" target="_blank" rel="noopener">CCD価格・時価総額（2026-12-25時点）</a></li>
+<li><a href="https://coincodex.com/crypto/concordium/" target="_blank" rel="noopener">CoinCodex: Concordium価格・供給量</a></li>
+<li><a href="https://blockspot.io/what-is-eurq/" target="_blank" rel="noopener">What is EURQ? Quantoz's MiCA-compliant euro stablecoin</a></li>
+<li><a href="https://www.gate.com/learn/articles/concordium-vs-worldcoin-accountability-identity" target="_blank" rel="noopener">Concordium vs Worldcoin（Gate Learn）</a></li>
+</ul>
+<p class="small">本ページは2026年12月25日時点の公開情報に基づくまとめです。価格・提携・開発状況は変わります。投資判断はご自身で、最新情報を確認のうえ行ってください。</p>
+</section>
+</main>
+
+<nav class="bottom">
+<button id="prevBtn" type="button">← 前の章</button>
+<button id="menuBtn" type="button" class="primary">☰ メニュー</button>
+<button id="nextBtn" type="button">次の章 →</button>
+</nav>
+<div id="drawer" role="dialog" aria-label="目次">
+<div class="scrim" id="scrim"></div>
+<div class="panel">
+<button class="closebtn" id="closeBtn" type="button" aria-label="閉じる">✕</button>
+<h2>目次</h2>
+<p class="small">章をタップすると、その章だけを表示します。</p>
+<ol class="toc" id="tocDrawer"></ol>
+</div>
+</div>
+<script>
+(function(){
+var chapters=[].slice.call(document.querySelectorAll('section.chapter'));
+var cur=0;
+function buildToc(el){chapters.forEach(function(ch,i){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.innerHTML='<span class="n">'+i+'</span>'+ch.dataset.title+'<span class="d">'+ch.dataset.desc+'</span>';b.addEventListener('click',function(){go(i);closeDrawer();});li.appendChild(b);el.appendChild(li);});}
+buildToc(document.getElementById('tocMain'));
+buildToc(document.getElementById('tocDrawer'));
+function go(i){cur=Math.max(0,Math.min(chapters.length-1,i));chapters.forEach(function(ch,j){ch.classList.toggle('active',j===cur);});document.getElementById('bar').style.width=((cur+1)/chapters.length*100)+'%';document.getElementById('pos').textContent='全'+chapters.length+'章中 '+(cur+1)+'章目：'+chapters[cur].dataset.title;document.getElementById('prevBtn').disabled=(cur===0);document.getElementById('nextBtn').disabled=(cur===chapters.length-1);try{history.replaceState(null,'','#'+cur);}catch(e){}window.scrollTo(0,0);}
+document.getElementById('prevBtn').addEventListener('click',function(){go(cur-1);});
+document.getElementById('nextBtn').addEventListener('click',function(){go(cur+1);});
+var drawer=document.getElementById('drawer');
+function closeDrawer(){drawer.classList.remove('open');}
+document.getElementById('menuBtn').addEventListener('click',function(){drawer.classList.add('open');});
+document.getElementById('closeBtn').addEventListener('click',closeDrawer);
+document.getElementById('scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+var start=parseInt((location.hash||'').replace('#',''),10);
+go(isNaN(start)?0:start);
+var PRICE=0.0015,CIRC=12830000000;
+function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:2});}
+function calc(){var inv=parseFloat(document.getElementById('inv').value)||0;var tgt=parseFloat(document.getElementById('tgt').value)||0;var coins=inv/PRICE;var mult=tgt/PRICE;document.getElementById('calcOut').innerHTML='買える量：<strong>'+fmt(coins)+' CCD</strong><br>目標価格は現在の <strong>'+fmt(mult)+'倍</strong>、保有額は <strong>$'+fmt(coins*tgt)+'</strong> になります。<br>その価格での時価総額（流通ベース）は <strong>$'+fmt(tgt*CIRC)+'</strong> です。';}
+document.getElementById('inv').addEventListener('input',calc);
+document.getElementById('tgt').addEventListener('input',calc);
+calc();
+})();
+</script>
+</body>
+</html>
