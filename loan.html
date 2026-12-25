@@ -19,14 +19,14 @@
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{margin:0;color:var(--ink);font-family:var(--round);line-height:1.85;font-weight:500;
   background:
     radial-gradient(circle,rgba(236,72,153,.14) 2.2px,transparent 2.6px) 0 0/26px 26px,
     radial-gradient(circle,rgba(124,58,237,.12) 2.2px,transparent 2.6px) 13px 13px/26px 26px,
     linear-gradient(160deg,#fdf2f8 0%,#ede9fe 45%,#e0f2fe 100%);
   background-attachment:fixed;
-  padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  padding-bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 ::selection{background:#fbcfe8;color:var(--purple-d)}
 a{color:var(--purple);text-underline-offset:3px;font-weight:700}
 button{font:inherit;cursor:pointer}
@@ -58,7 +58,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .stat b.neg{color:var(--red)}
 
 /* ===== 本文レイアウト ===== */
-.wrap{max-width:1080px;margin:0 auto;padding:14px 20px 40px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 20px 72px}
 .page-hidden{display:none!important}
 .cover-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:4px}
 .cover-head h2{margin:0;padding-right:0}
