@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-bottom:140px}
   body{
     margin:0;color:#2b2350;
     font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
@@ -23,7 +23,7 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 56px}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 16px calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   h1,h2,h3,.round{font-family:"M PLUS Rounded 1c",sans-serif}
   .num{font-family:"Baloo 2","M PLUS Rounded 1c",sans-serif}
 
@@ -217,11 +217,11 @@
   <!-- ===== ヒーロー ===== -->
   <section class="hero">
     <div class="hero-copy">
-      <span class="badge"><span class="star">★</span> Guppy's Guide 攻略本シリーズ</span>
+      <span class="badge"><span class="star">★</span> 解剖図鑑 攻略本シリーズ</span>
       <h1>解剖図鑑<br><span class="pink">攻略ホーム</span></h1>
       <p class="hero-sub">低キャップ × 企業提携の3銘柄を、<br>ステータスとボス攻略で読み解く図鑑だよ。</p>
       <div class="bubble">
-        あわてないで！　案内役のわたしと一緒に、<b>Aleo・LOAN・CCD</b> の3クエストを攻略しよう。
+        案内役のわたしと一緒に、<b>Aleo・LOAN・CCD</b> の3クエストを攻略しよう。
         提携の強さだけじゃなく、<b>トークンに価値が戻るか</b>までチェックするのがこの図鑑のルールだよ。
       </div>
       <div class="hero-stats">
@@ -262,7 +262,7 @@
           <div class="stat"><span>提携の強さ</span><span class="bar"><i class="b-partner" style="width:90%"></i></span><span class="lv">90</span></div>
           <div class="stat"><span>危険度</span><span class="bar"><i class="b-danger" style="width:62%"></i></span><span class="lv">62</span></div>
           <div class="boss-mini"><b>⚔ ボス：</b>Circle・Paxos Labs等の提携は実需か。利用がALEOトークンの需要に戻るか。</div>
-          <a class="go" href="https://ql1-infinite42-guppy-histoire.github.io/aleo-loan-research/aleo.html">Aleoクエストへ出発 <span class="arrow">▶</span></a>
+          <a class="go" href="aleo.html">Aleoクエストへ出発 <span class="arrow">▶</span></a>
         </div>
       </article>
 
@@ -284,7 +284,7 @@
           <div class="stat"><span>提携の強さ</span><span class="bar"><i class="b-partner" style="width:72%"></i></span><span class="lv">72</span></div>
           <div class="stat"><span>危険度</span><span class="bar"><i class="b-danger" style="width:78%"></i></span><span class="lv">78</span></div>
           <div class="boss-mini"><b>⚔ ボス：</b>供給量の数字が食い違う理由と、薄い流動性。sLOANと手数料割引の実効性。</div>
-          <a class="go" href="https://ql1-infinite42-guppy-histoire.github.io/aleo-loan-research/loan.html">LOANクエストへ出発 <span class="arrow">▶</span></a>
+          <a class="go" href="loan.html">LOANクエストへ出発 <span class="arrow">▶</span></a>
         </div>
       </article>
 
@@ -306,7 +306,7 @@
           <div class="stat"><span>提携の強さ</span><span class="bar"><i class="b-partner" style="width:88%"></i></span><span class="lv">88</span></div>
           <div class="stat"><span>危険度</span><span class="bar"><i class="b-danger" style="width:85%"></i></span><span class="lv">85</span></div>
           <div class="boss-mini"><b>⚔ ボス：</b>年4%の新規発行と財団保有の供給圧。手数料の「中身」は外部の実需か。</div>
-          <a class="go" href="https://ql1-infinite42-guppy-histoire.github.io/aleo-loan-research/ccd.html">CCDクエストへ出発 <span class="arrow">▶</span></a>
+          <a class="go" href="ccd.html">CCDクエストへ出発 <span class="arrow">▶</span></a>
         </div>
       </article>
     </div>
@@ -374,8 +374,8 @@
   </section>
 
   <footer>
-    <span class="pill">コミュニティによる開発・非公式。投資助言ではありません。</span>
-    <p>解剖図鑑シリーズ — Guppy's Guide「あわてないで。」<br>価格・利回りは日々変わります。数字は2026年12月25日時点のスナップショットです。</p>
+    <span class="pill">投資助言ではありません。</span>
+    <p>解剖図鑑シリーズ<br>価格・利回りは日々変わります。数字は2026年12月25日時点のスナップショットです。</p>
   </footer>
 </main>
 
@@ -389,7 +389,7 @@ var BOSSES = {
       ['弱点② 手数料収入', '誰が払っていて、ALEOトークンにどう戻る仕組みか。'],
       ['弱点③ 供給圧力', '財団や初期投資家が売り続けていないか。']
     ],
-    link: 'https://ql1-infinite42-guppy-histoire.github.io/aleo-loan-research/aleo.html',
+    link: 'aleo.html',
     linkText: 'Aleo解剖図鑑でボス戦を読む ▶'
   },
   loan: {
@@ -400,7 +400,7 @@ var BOSSES = {
       ['弱点② 14市場の実態', 'LTVや利用状況が本当に回っている市場か。'],
       ['弱点③ 事故歴', '過去の事故と、Metallicusの信用組合路線の信用。']
     ],
-    link: 'https://ql1-infinite42-guppy-histoire.github.io/aleo-loan-research/loan.html',
+    link: 'loan.html',
     linkText: 'LOAN解剖図鑑でボス戦を読む ▶'
   },
   ccd: {
@@ -411,7 +411,7 @@ var BOSSES = {
       ['弱点② 発行と財団売却', '年4%発行と財団保有分が価格の天井を抑えていないか。'],
       ['弱点③ 2027年の勝負所', 'EURQ、Protocol-Level Locks、XDC方式の横展開。']
     ],
-    link: 'https://ql1-infinite42-guppy-histoire.github.io/aleo-loan-research/ccd.html',
+    link: 'ccd.html',
     linkText: 'CCD解剖図鑑でボス戦を読む ▶'
   }
 };

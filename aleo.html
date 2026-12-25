@@ -212,7 +212,7 @@ footer{font-family:var(--font-serif);font-weight:600;font-size:.94rem;line-heigh
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chapter-bar,.menu-sheet{transition:none}}
 
 /* ============================================================
-   POP GAME-GUIDE THEME — cute stage-select UI, guide girl
+   POP GAME THEME — cute stage-select UI, guide girl
    ============================================================ */
 :root{
   --bg:#fdf2f8; --panel:#ffffff; --panel2:#f3eaff; --ink:#3b2358; --muted:#6d5a8a;
@@ -546,6 +546,13 @@ footer{font-family:var(--font-body);font-weight:700;border-top:4px dotted var(--
 @media(prefers-reduced-motion:reduce){
   .stage-grid a,.filters button{transition:none}
 }
+
+/* ---------- bottom bar clearance: fixed buttons never hide the text ---------- */
+html{scroll-padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer{padding-bottom:20px}
+section,details{scroll-margin-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media print{body{padding-bottom:0}}
 </style>
 </head>
 <body>
