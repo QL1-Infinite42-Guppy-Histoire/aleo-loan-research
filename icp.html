@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;--bg:#fff2f8;--bg2:#efe7ff;--card:#ffffff;--ink:#3b2358;--sub:#7a6396;--line:#3b2358;--pink:#ff5da2;--purple:#7c4dff;--sky:#29b6f6;--mint:#2fd4a7;--yellow:#ffc93c;--warn:#8a5200;--warnbg:#fff3cf;--goodbg:#dcf7ec;--badbg:#ffe0ec;--chip:#e9e2ff;--shadow:rgba(59,35,88,.9)}
 @media(prefers-color-scheme:dark){:root{--bg:#241536;--bg2:#2e1b47;--card:#352052;--ink:#fdf4ff;--sub:#cbb8e8;--line:#0f0820;--warn:#ffd98a;--warnbg:#4a3510;--goodbg:#123f31;--badbg:#4d1c33;--chip:#452a6e;--shadow:rgba(0,0,0,.85)}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{margin:0;color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.8;font-size:16px;background:radial-gradient(circle at 12px 12px,rgba(255,93,162,.20) 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle at 34px 34px,rgba(41,182,246,.18) 5px,transparent 6px) 0 0/44px 44px,linear-gradient(180deg,var(--bg),var(--bg2))}
 a{color:#b83280;word-break:break-all;font-weight:700}
 @media(prefers-color-scheme:dark){a{color:#ff9ec7}}
@@ -39,7 +39,7 @@ header.hero{padding:16px 16px 4px}
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 18%}
 .hero-img .sticker{position:absolute;left:12px;bottom:14px;background:var(--yellow);color:#3b2358;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;border:3px solid var(--line);border-radius:999px;padding:5px 16px;transform:rotate(-4deg);box-shadow:0 4px 0 var(--shadow);font-size:15px}
 .hero .note{font-size:12.5px;color:var(--sub);margin-top:14px}
-main.wrap{padding:14px 16px calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main.wrap{padding:14px 16px 8px}
 section.chapter{display:none;background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 8px 0 var(--shadow);padding:20px 22px 20px;margin-top:12px}
 section.chapter.active{display:block;animation:pop .3s ease}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
@@ -89,7 +89,7 @@ li::marker{color:var(--pink);font-weight:900}
 .progress{height:18px;background:var(--chip);border:2.5px solid var(--line);border-radius:99px;margin:8px 0 2px;overflow:hidden}
 .progress i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--pink) 0 14px,#ff8fbc 14px 28px);border-radius:99px;transition:width .35s ease}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:9px;max-width:900px;margin:0 auto;padding:14px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,var(--bg) 38%)}
-nav.bottom button{flex:1;min-height:54px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15.5px;cursor:pointer;padding:8px 4px;box-shadow:0 6px 0 var(--shadow)}
+nav.bottom button{flex:1;min-height:54px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15.5px;line-height:1.3;cursor:pointer;padding:8px 4px;box-shadow:0 6px 0 var(--shadow)}
 nav.bottom button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--shadow)}
 nav.bottom button.primary{flex:1.35;background:var(--pink);color:#fff;font-size:17px}
 nav.bottom button:disabled{opacity:1;background:var(--chip);color:var(--sub);box-shadow:0 3px 0 var(--shadow)}
@@ -104,8 +104,8 @@ nav.bottom button:disabled{opacity:1;background:var(--chip);color:var(--sub);box
 .closebtn{margin-left:auto;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--shadow);flex:none}
 .calc label{display:block;font-weight:800;margin:12px 0 4px}
 .calc input{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px;font-family:"DotGothic16",monospace;background:var(--card);color:var(--ink)}
-footer{text-align:center;padding:6px 16px 4px}
-footer .pill{display:inline-block;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:8px 22px;font-weight:800;box-shadow:0 5px 0 var(--shadow)}
+footer{text-align:center;padding:14px 16px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer p{margin:4px 0}
 @media(max-width:640px){.hero-card{grid-template-columns:1fr}.hero-img{min-height:300px;order:-1}.speech::after,.speech::before{display:none}section.chapter{padding:18px 16px}}
 </style>
 </head>
@@ -425,7 +425,7 @@ footer .pill{display:inline-block;background:var(--card);border:3px solid var(--
 </section>
 </main>
 <footer>
-<span class="pill">投資助言ではありません。</span>
+<p class="small">投資助言ではありません。</p>
 <p class="small">解剖図鑑シリーズ<br>価格・利回りは日々変わります。数字は2026年12月25日時点のスナップショットです。</p>
 </footer>
 
